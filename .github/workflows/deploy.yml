@@ -15,10 +15,32 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  extraire:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Décompresser le zip dans le dépôt
+        run: |
+          if [ -f TalcoMusic-pwa.zip ]; then
+            unzip -q -o TalcoMusic-pwa.zip -x ".github/*"
+            rm TalcoMusic-pwa.zip
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A
+            git commit -m "Fichiers extraits du zip" || true
+            git push
+          fi
+
   build:
+    needs: extraire
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
 
       - id: pages
         uses: actions/configure-pages@v5
@@ -31,9 +53,8 @@ jobs:
           SITE_URL: ${{ steps.pages.outputs.base_url }}
         run: |
           mkdir -p _site
-          unzip -q -o TalcoMusic-pwa.zip -d _src
-          cp _src/index.html _src/offline.html _src/manifest.webmanifest _src/sw.js _src/*.png _src/*.ico _src/google*.html _site/
-          cp -r _src/css _src/js _src/data _site/
+          cp index.html offline.html manifest.webmanifest sw.js *.png *.ico google*.html _site/
+          cp -r css js data _site/
           python3 - <<'PY'
           import os, re, json, html, pathlib, datetime
           name = os.environ["SITE_NAME"]
