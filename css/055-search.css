@@ -1,0 +1,41 @@
+            .at-artist {
+                font-size: 0.75rem;
+                color: var(--muted);
+                margin-top: 2px;
+            }
+
+            /* ── SEARCH ── */
+            .search-overlay-bar {
+                width: calc(100% - 2rem);
+                max-width: 660px;
+                background: rgba(255,255,255,0.1);
+                border: 1px solid rgba(255,255,255,0.24);
+                border-radius: 26px;
+                backdrop-filter: blur(60px) saturate(230%);
+                -webkit-backdrop-filter: blur(60px) saturate(230%);
+                box-shadow: 0 28px 80px rgba(0,0,0,0.65),inset 0 2.5px 0 rgba(255,255,255,0.24);
+                padding: 1.2rem 1.5rem;
+                animation: modalPop 0.28s cubic-bezier(.34,1.56,.64,1);
+            }
+
+            .search-overlay-bar input {
+                width: 100%;
+                background: none;
+                border: none;
+                outline: none;
+                color: var(--text);
+                font-size: 1.2rem;
+                font-family: 'DM Sans',sans-serif;
+                font-weight: 500;
+            }
+
+            .search-overlay-bar input::placeholder {
+                color: var(--muted);
+            }
+
+            .search-results {
+                margin-top: 0.9rem;
+                max-height: 400px;
+                overflow-y: auto;
+            }
+

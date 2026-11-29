@@ -1,0 +1,43 @@
+            .vol-sl::-moz-range-thumb {
+                width: 16px; height: 16px; border-radius: 50%; border: none;
+                background: var(--c1); cursor: pointer; box-shadow: 0 0 6px rgba(167,139,250,0.5);
+            }
+            .vol-sl::-moz-range-track { background: transparent; }
+
+            .vol-sl:hover {
+                width: 96px;
+            }
+
+            /* Progress bar */
+            .prog-row {
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+                margin-bottom: 0.9rem;
+            }
+
+            .prog-track {
+                flex: 1;
+                height: 6px;
+                border-radius: 100px;
+                background: rgba(255,255,255,0.12);
+                cursor: pointer;
+                position: relative;
+                overflow: hidden;
+            }
+
+            .prog-fill {
+                height: 100%;
+                border-radius: 100px;
+                transition: width 0.25s linear;
+                position: relative;
+                box-shadow: 2px 0 10px var(--c1);
+            }
+
+            .t-lbl {
+                font-size: 0.72rem;
+                color: var(--muted);
+                font-variant-numeric: tabular-nums;
+                white-space: nowrap;
+            }
+

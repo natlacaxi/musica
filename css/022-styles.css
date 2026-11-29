@@ -1,0 +1,44 @@
+            .tcard::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                height: 1px;
+                background: linear-gradient(90deg,transparent,rgba(255,255,255,0.25),transparent);
+                pointer-events: none;
+            }
+
+            .tcard-art {
+                width: 100%;
+                aspect-ratio: 1;
+                border-radius: 12px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 2rem;
+                margin-bottom: 0.65rem;
+                position: relative;
+                overflow: hidden;
+                box-shadow: 0 8px 26px rgba(0,0,0,0.45);
+            }
+
+            .tcard-art::after {
+                content: '';
+                position: absolute;
+                inset: 0;
+                background: linear-gradient(135deg,rgba(255,255,255,0.2) 0%,transparent 60%);
+                pointer-events: none;
+            }
+
+            .tcard-overlay {
+                position: absolute;
+                inset: 0;
+                background: rgba(0,0,0,0.4);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                opacity: 0;
+                transition: opacity 0.2s;
+            }
+

@@ -1,0 +1,43 @@
+            .clock-time {
+                font-family: 'Syne',sans-serif;
+                font-size: 1rem;
+                font-weight: 700;
+                letter-spacing: 0.04em;
+                background: linear-gradient(135deg,#fb923c,#f472b6);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+            }
+
+            .clock-date {
+                font-size: 0.58rem;
+                color: var(--muted);
+                letter-spacing: 0.08em;
+                text-transform: uppercase;
+                -webkit-text-fill-color: var(--muted);
+            }
+
+            /* ── SIDEBAR ── */
+            .sidebar {
+                grid-row: 2/3;
+                display: flex;
+                flex-direction: column;
+                border-right: 1px solid rgba(255,255,255,0.12);
+                background: rgba(10,5,22,0.45);
+                backdrop-filter: blur(60px) saturate(210%);
+                -webkit-backdrop-filter: blur(60px) saturate(210%);
+                box-shadow: inset -1px 0 0 rgba(255,255,255,0.07),4px 0 32px rgba(0,0,0,0.3);
+                overflow: hidden;
+                transition: width 0.3s cubic-bezier(.4,0,.2,1),opacity 0.3s ease;
+            }
+
+            .sidebar.collapsed {
+                width: 0!important;
+                opacity: 0;
+                pointer-events: none;
+            }
+
+            .sb-nav {
+                padding: 0.8rem 0.8rem 0.4rem;
+                flex-shrink: 0;
+            }
+

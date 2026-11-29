@@ -1,0 +1,41 @@
+            /* Drag-to-close handle */
+            .sheet-handle {
+                width: 40px;
+                height: 5px;
+                border-radius: 3px;
+                background: rgba(255,255,255,0.2);
+                margin: 0 auto 1rem;
+                cursor: grab;
+                user-select: none;
+            }
+
+            .sheet-handle:active {
+                cursor: grabbing;
+            }
+
+            .sheet-title {
+                font-family: 'Syne',sans-serif;
+                font-size: 1.05rem;
+                font-weight: 700;
+                margin-bottom: 1rem;
+            }
+
+            .modal-title {
+                font-family: 'Syne',sans-serif;
+                font-size: 1.15rem;
+                font-weight: 800;
+                margin-bottom: 0.25rem;
+            }
+
+            .sheet-header {
+                display: flex;
+                align-items: center;
+                gap: 0.6rem;
+                margin-bottom: 1rem;
+            }
+
+            .sheet-header .sheet-title {
+                margin-bottom: 0;
+                flex: 1;
+            }
+

@@ -1,0 +1,45 @@
+            .disco-beat {
+                animation: discoBeatTuff 0.2s ease-in-out infinite alternate!important;
+            }
+
+            @keyframes discoBeatTuff {
+                from {
+                    transform: scale(1);
+                    box-shadow: 0 0 20px rgba(244,114,182,0.5);
+                }
+
+                to {
+                    transform: scale(1.08);
+                    box-shadow: 0 0 40px rgba(56,189,248,0.8);
+                }
+            }
+
+            .laser-beam {
+                position: fixed;
+                top: 0;
+                width: 2px;
+                height: 100vh;
+                pointer-events: none;
+                z-index: 51;
+                animation: laserBlink 0.7s linear infinite;
+                transform-origin: top center;
+            }
+
+            @keyframes laserBlink {
+                0%,100% {
+                    opacity: 0;
+                }
+
+                40%,60% {
+                    opacity: 0.8;
+                }
+            }
+
+            .confetti-particle {
+                position: fixed;
+                pointer-events: none;
+                z-index: 52;
+                border-radius: 3px;
+                animation: confettiFall linear forwards;
+            }
+

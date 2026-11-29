@@ -1,0 +1,48 @@
+            .sb-nav-item {
+                display: flex;
+                align-items: center;
+                gap: 0.6rem;
+                padding: 0.5rem 0.7rem;
+                border-radius: 12px;
+                cursor: pointer;
+                font-size: 0.82rem;
+                font-weight: 500;
+                color: var(--muted);
+                transition: all 0.2s;
+            }
+
+            .sb-nav-item:hover {
+                background: rgba(255,255,255,0.07);
+                color: var(--text);
+            }
+
+            .sb-nav-item.active {
+                background: rgba(167,139,250,0.16);
+                color: var(--c1);
+            }
+
+            .sb-nav-item svg {
+                width: 15px;
+                height: 15px;
+                flex-shrink: 0;
+            }
+
+            .sb-section-label {
+                font-size: 0.6rem;
+                font-weight: 600;
+                letter-spacing: 0.13em;
+                text-transform: uppercase;
+                color: var(--muted);
+                padding: 0.6rem 1.1rem 0.25rem;
+                flex-shrink: 0;
+            }
+
+            .sb-count {
+                font-size: 0.68rem;
+                color: var(--muted);
+                margin-left: auto;
+                background: rgba(255,255,255,0.07);
+                padding: 1px 5px;
+                border-radius: 100px;
+            }
+

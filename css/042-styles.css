@@ -1,0 +1,42 @@
+            .np-close {
+                width: 36px;
+                height: 36px;
+                border-radius: 50%;
+                background: rgba(255,255,255,0.1);
+                border: 1px solid rgba(255,255,255,0.12);
+                color: var(--text);
+                cursor: pointer;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                backdrop-filter: blur(10px);
+                transition: all 0.2s;
+            }
+
+            .np-close:hover {
+                background: rgba(255,255,255,0.2);
+            }
+
+            .np-label {
+                font-size: 0.7rem;
+                font-weight: 600;
+                letter-spacing: 0.12em;
+                text-transform: uppercase;
+                color: var(--muted);
+            }
+
+            .np-body {
+                flex: 1;
+                position: relative;
+                z-index: 2;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                padding: 1rem 2rem;
+                overflow-y: auto;
+            }
+
+            .np-body::-webkit-scrollbar {
+                width: 3px;
+            }
+

@@ -1,0 +1,8 @@
+html input[type=range]:active::-webkit-slider-thumb{transform:scale(1.4);background:rgba(255,255,255,.08);box-shadow:0 8px 26px rgba(0,0,0,.35),inset 0 0 0 1px rgba(255,255,255,.55),inset 0 1px 0 rgba(255,255,255,.8)}
+.lg-native input[type=range]:active::-webkit-slider-thumb{backdrop-filter:url(#lg-thumb-L)}
+.lg-lite input[type=range]:active::-webkit-slider-thumb{backdrop-filter:blur(2px) saturate(2.4) brightness(1.1);-webkit-backdrop-filter:blur(2px) saturate(2.4) brightness(1.1)}
+html .vol-sl::-webkit-slider-thumb,html .mp-vol::-webkit-slider-thumb{width:36px;height:24px;border-radius:12px}
+html .vol-sl::-moz-range-thumb,html .mp-vol::-moz-range-thumb{width:36px;height:24px;border-radius:12px}
+.lg-native .vol-sl:active::-webkit-slider-thumb,.lg-native .mp-vol:active::-webkit-slider-thumb{backdrop-filter:url(#lg-thumb-M)}
+.pf-rg input[type=range]{touch-action:none;margin:.5rem 0}
+.mini-player .mp-prog-wrap{bottom:9px!important}

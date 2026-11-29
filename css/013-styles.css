@@ -1,0 +1,41 @@
+            .art-ring:nth-child(3) {
+                inset: -20px;
+                animation-duration: 25s;
+                opacity: 0.3;
+            }
+
+            @keyframes ringRotate {
+                from {
+                    transform: rotate(0);
+                }
+
+                to {
+                    transform: rotate(360deg);
+                }
+            }
+
+            /* ── Centrage vertical de l'emoji : sans line-height:1, la hauteur de
+               ligne par défaut du navigateur décale visuellement le glyphe
+               vers le bas dans la boîte flex, surtout pendant l'animation
+               "spin" de lecture. ── */
+            .art-box,.mp-art,.np-art {
+                line-height: 1;
+            }
+            .art-box span,.mp-art span,.np-art span {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                line-height: 1;
+            }
+
+            /* ── Marquee TalcoITN : les 3 titres (hero/mini-player/plein écran)
+               défilent en boucle fluide dès qu'ils dépassent leur largeur,
+               au lieu d'être tronqués ou centrés. Deux copies du texte sont
+               translatées de -50% pour une boucle sans à-coup. ── */
+            .cosmic-marquee {
+                overflow: hidden;
+                white-space: nowrap;
+                display: block;
+                -webkit-mask-image: linear-gradient(90deg,#000 90%,transparent 100%);
+                mask-image: linear-gradient(90deg,#000 90%,transparent 100%);
+            }

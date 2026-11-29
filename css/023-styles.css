@@ -1,0 +1,46 @@
+            .tcard-play-circle {
+                width: 40px;
+                height: 40px;
+                border-radius: 50%;
+                background: rgba(255,255,255,0.94);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                transform: scale(0.7);
+                transition: transform 0.2s;
+                box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+            }
+
+            .tcard:hover .tcard-overlay {
+                opacity: 1;
+            }
+
+            .tcard:hover .tcard-play-circle {
+                transform: scale(1);
+            }
+
+            .tcard-play-circle svg {
+                width: 16px;
+                height: 16px;
+                color: #000;
+                margin-left: 2px;
+            }
+
+            .tcard-title,
+            .tcard-artist {
+                text-align: center;
+            }
+
+            .tcard .eq-bars {
+                justify-content: center;
+            }
+
+            .tcard-title {
+                font-size: 0.8rem;
+                font-weight: 600;
+                margin-bottom: 0.12rem;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+

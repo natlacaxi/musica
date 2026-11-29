@@ -1,0 +1,44 @@
+            @media(max-width: 420px) {
+                .tracks-grid {
+                    grid-template-columns:repeat(2,1fr);
+                    gap: 0.45rem;
+                }
+
+                .tcard {
+                    padding: 0.6rem;
+                }
+
+                .art-stage,.art-box {
+                    width: 100px!important;
+                    height: 100px!important;
+                }
+
+                .art-box {
+                    font-size: 2.4rem!important;
+                }
+
+                .hero-title {
+                    font-size: 1rem;
+                }
+
+                .nav-btn {
+                    padding: 3px 3px;
+                    font-size: 0.44rem;
+                }
+
+                .nav-btn svg {
+                    width: 13px;
+                    height: 13px;
+                }
+
+                .random-btn {
+                    font-size: 0.72rem;
+                    padding: 0.35rem 0.8rem;
+                }
+
+                .paroles-btn {
+                    font-size: 0.7rem;
+                    padding: 0.35rem 0.7rem;
+                }
+            }
+

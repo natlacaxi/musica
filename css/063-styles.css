@@ -1,0 +1,51 @@
+            .disco-flash {
+                position: fixed;
+                inset: 0;
+                z-index: 50;
+                pointer-events: none;
+                animation: discoFlashTuff 0.14s ease-in-out infinite alternate;
+            }
+
+            @keyframes discoFlashTuff {
+                0% {
+                    background: rgba(244,114,182,0.12);
+                }
+
+                25% {
+                    background: rgba(56,189,248,0.1);
+                }
+
+                50% {
+                    background: rgba(167,139,250,0.09);
+                }
+
+                75% {
+                    background: rgba(251,146,60,0.1);
+                }
+
+                100% {
+                    background: rgba(52,211,153,0.08);
+                }
+            }
+
+            .disco-text {
+                animation: discoTextTuff 0.2s ease-in-out infinite alternate!important;
+            }
+
+            @keyframes discoTextTuff {
+                0% {
+                    color: #f472b6;
+                    filter: drop-shadow(0 0 8px #f472b6);
+                }
+
+                50% {
+                    color: #38bdf8;
+                    filter: drop-shadow(0 0 8px #38bdf8);
+                }
+
+                100% {
+                    color: #fb923c;
+                    filter: drop-shadow(0 0 8px #fb923c);
+                }
+            }
+

@@ -1,0 +1,11 @@
+/* Curseurs compacts (volume, réglages, lecteur) */
+html input[type=range]::-webkit-slider-thumb{width:26px;height:16px;border-radius:8px}
+html input[type=range]::-moz-range-thumb{width:26px;height:16px;border-radius:8px}
+html input[type=range]:active::-webkit-slider-thumb{transform:scale(1.15)}
+html .vol-sl::-webkit-slider-thumb,html .mp-vol::-webkit-slider-thumb{width:22px;height:14px;border-radius:7px}
+html .vol-sl::-moz-range-thumb,html .mp-vol::-moz-range-thumb{width:22px;height:14px;border-radius:7px}
+.lg-thumb.sz-L{--tw:26px;--th:16px}
+.lg-thumb.sz-M{--tw:22px;--th:14px}
+.lg-thumb.sz-S{--tw:18px;--th:12px}
+.lg-thumb.lg-on{transform:translate(50%,-50%) scale(1.15)!important}
+.mini-player .lg-thumb.lg-on{transform:translate(50%,-50%) scale(1.1)!important}

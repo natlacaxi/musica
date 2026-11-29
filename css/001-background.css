@@ -1,0 +1,40 @@
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            :root {
+                --c1: #a78bfa;
+                --c2: #f472b6;
+                --c3: #38bdf8;
+                --c4: #fb923c;
+                --c5: #34d399;
+                --text: #f1f5f9;
+                --muted: rgba(241,245,249,0.45);
+                --lg-bg: rgba(255,255,255,0.09);
+                --lg-bg2: rgba(255,255,255,0.05);
+                --lg-border: rgba(255,255,255,0.22);
+                --lg-border2: rgba(255,255,255,0.1);
+                --lg-shine: rgba(255,255,255,0.18);
+                --lg-shadow: rgba(0,0,0,0.35);
+                --sb-width: 270px;
+            }
+
+            html,body {
+                width: 100%;
+                height: 100%;
+                background: radial-gradient(ellipse at 25% 60%,#1a0828 0%,#0d0614 45%,#080808 100%);
+                color: var(--text);
+                font-family: 'DM Sans',sans-serif;
+                overflow: hidden;
+            }
+
+            /* ── BACKGROUND ── */
+            #bg {
+                position: fixed;
+                inset: 0;
+                z-index: 0;
+                overflow: hidden;
+            }
+

@@ -1,0 +1,44 @@
+            .gear-menu.open {
+                display: flex;
+            }
+
+            .gear-menu-item {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                width: 100%;
+                padding: 9px 11px;
+                border-radius: 12px;
+                background: none;
+                border: none;
+                color: var(--text);
+                font-family: 'DM Sans',sans-serif;
+                font-size: 0.82rem;
+                font-weight: 500;
+                text-align: left;
+                cursor: pointer;
+                transition: background 0.18s;
+            }
+
+            .gear-menu-item:hover {
+                background: rgba(255,255,255,0.1);
+            }
+
+            .gear-menu-item.on {
+                color: #fff;
+                animation: discoNav 0.5s ease-in-out infinite alternate;
+            }
+
+            .gmi-ico {
+                font-size: 1rem;
+                width: 20px;
+                text-align: center;
+                flex-shrink: 0;
+            }
+
+            .gear-menu-sep {
+                height: 1px;
+                background: rgba(255,255,255,0.12);
+                margin: 6px 3px;
+            }
+

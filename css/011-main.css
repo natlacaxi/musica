@@ -1,0 +1,45 @@
+            /* ── MAIN ── */
+            .main {
+                grid-row: 2/3;
+                overflow-y: auto;
+                overflow-x: hidden;
+                min-width: 0;
+                padding: 1.2rem 1.5rem;
+            }
+
+            .main::-webkit-scrollbar {
+                width: 4px;
+            }
+
+            .main::-webkit-scrollbar-thumb {
+                background: rgba(255,255,255,0.08);
+                border-radius: 2px;
+            }
+
+            /* HERO — full liquid glass */
+            .hero {
+                border-radius: 28px;
+                padding: 1.6rem;
+                margin-bottom: 1.4rem;
+                display: flex;
+                gap: 1.6rem;
+                align-items: center;
+                position: relative;
+                overflow: visible;
+                transition: all 0.6s;
+                background: linear-gradient(145deg,rgba(255,255,255,0.13) 0%,rgba(255,255,255,0.05) 50%,rgba(255,255,255,0.1) 100%);
+                border: 1px solid rgba(255,255,255,0.26);
+                backdrop-filter: blur(60px) saturate(220%) brightness(1.1);
+                -webkit-backdrop-filter: blur(60px) saturate(220%) brightness(1.1);
+                box-shadow: inset 0 2.5px 0 rgba(255,255,255,0.28),inset 0 -1px 0 rgba(0,0,0,0.15),0 28px 80px rgba(0,0,0,0.6),0 0 0 0.5px rgba(255,255,255,0.12);
+            }
+
+            .hero::before {
+                content: '';
+                position: absolute;
+                inset: 0;
+                border-radius: 28px;
+                background: linear-gradient(135deg,rgba(255,255,255,0.06) 0%,transparent 60%);
+                pointer-events: none;
+            }
+

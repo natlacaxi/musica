@@ -1,0 +1,48 @@
+            .ctrl-row {
+                display: flex;
+                align-items: center;
+                gap: 0.7rem;
+            }
+
+            .cbtn {
+                width: 36px;
+                height: 36px;
+                border-radius: 50%;
+                background: none;
+                border: none;
+                cursor: pointer;
+                color: var(--muted);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                transition: all 0.2s;
+            }
+
+            .cbtn:hover {
+                color: var(--text);
+                transform: scale(1.12);
+            }
+
+            .cbtn.on {
+                color: var(--c1);
+            }
+
+            .cbtn svg {
+                width: 17px;
+                height: 17px;
+            }
+
+            .pbtn {
+                width: 50px;
+                height: 50px;
+                border-radius: 50%;
+                background: linear-gradient(135deg,var(--c1),var(--c2));
+                border: none;
+                cursor: pointer;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                box-shadow: 0 4px 22px rgba(167,139,250,0.5),inset 0 1px 0 rgba(255,255,255,0.28);
+                transition: all 0.2s;
+            }
+

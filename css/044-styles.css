@@ -1,0 +1,43 @@
+            .np-art-waves {
+                position: absolute;
+                inset: -40px;
+                border-radius: 50%;
+                opacity: 0.5;
+                pointer-events: none;
+            }
+
+            .np-art-wave-ring {
+                position: absolute;
+                inset: 0;
+                border-radius: 50%;
+                border: 1px solid rgba(255,255,255,0.08);
+                animation: ringRotate 20s linear infinite;
+            }
+
+            .np-art-wave-ring:nth-child(2) {
+                inset: -15px;
+                animation-duration: 28s;
+                animation-direction: reverse;
+            }
+
+            .np-art-wave-ring:nth-child(3) {
+                inset: -30px;
+                animation-duration: 35s;
+                opacity: 0.5;
+            }
+
+            .np-meta {
+                text-align: left;
+                margin-bottom: 1.2rem;
+                width: 100%;
+            }
+
+            .np-title {
+                font-family: 'Syne',sans-serif;
+                font-size: 1.45rem;
+                font-weight: 800;
+                letter-spacing: -0.02em;
+                margin-bottom: 0.22rem;
+                max-width: 100%;
+            }
+

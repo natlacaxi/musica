@@ -1,0 +1,937 @@
+
+<!DOCTYPE html>
+<!-- TalcoMusic : accès protégé par Firebase Auth (projet lyrics-8a6a5). Le nom du site vient de la variable GitHub SITE_NAME (voir README.md). -->
+<html lang="fr">
+    <head>
+        <script>window._d = window._d || function (s) { return atob(s); };</script>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+        <title>TalcoMusic — MusiqueTalco, ta musique en ligne | TalcoITN</title>
+        <meta name="site-name" content="TalcoMusic">
+        <meta name="description" content="TalcoMusic (MusiqueTalco, TM) : lecteur de musique en ligne gratuit de l’écosystème TalcoITN. Écoute, playlists, paroles, mode sombre, appli installable.">
+        <meta name="keywords" content="TalcoMusic, Talco Music, MusiqueTalco, Musique Talco, TM, TalcoITN, Talco ITN, TalcoITNetworks, ITNB Talco, ITNB, Talco, GroupeTalco, Talco-Inc, TalcoINC2026, TalcoMusic2026, TalcoAdministration, musique en ligne, lecteur de musique, écouter de la musique, playlists, paroles, streaming musique gratuit, appli musique, PWA musique, mode sombre, liquid glass, musique française, rap, pop, électro, hits">
+        <meta name="author" content="GroupeTalco — TalcoAdministration">
+        <meta name="publisher" content="GroupeTalco">
+        <meta name="copyright" content="© ® Talco 2025-2026">
+        <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+        <meta name="googlebot" content="index,follow">
+        <link rel="canonical" href="{{SITE_URL}}">
+        <link rel="alternate" hreflang="fr" href="{{SITE_URL}}">
+        <link rel="alternate" hreflang="x-default" href="{{SITE_URL}}">
+        <meta name="google-site-verification" content="TUBi6xTFf23UYii6oMmOaSj-DRsPRPsgWL4_IAmncho">
+        <meta property="og:type" content="website">
+        <meta property="og:site_name" content="TalcoMusic">
+        <meta property="og:title" content="TalcoMusic — MusiqueTalco, ta musique en ligne | TalcoITN">
+        <meta property="og:description" content="TalcoMusic (MusiqueTalco, TM) : lecteur de musique en ligne gratuit de l’écosystème TalcoITN. Écoute, playlists, paroles, mode sombre, appli installable.">
+        <meta property="og:url" content="{{SITE_URL}}">
+        <meta property="og:image" content="{{SITE_URL}}icon-512.png">
+        <meta property="og:image:width" content="512">
+        <meta property="og:image:height" content="512">
+        <meta property="og:image:alt" content="Logo TalcoMusic">
+        <meta property="og:locale" content="fr_FR">
+        <meta name="twitter:card" content="summary">
+        <meta name="twitter:title" content="TalcoMusic — MusiqueTalco, ta musique en ligne | TalcoITN">
+        <meta name="twitter:description" content="TalcoMusic (MusiqueTalco, TM) : lecteur de musique en ligne gratuit de l’écosystème TalcoITN. Écoute, playlists, paroles, mode sombre, appli installable.">
+        <meta name="twitter:image" content="{{SITE_URL}}icon-512.png">
+        <meta name="color-scheme" content="dark">
+        <meta name="format-detection" content="telephone=no">
+        <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "{{SITE_URL}}#org", "name": "GroupeTalco", "alternateName": ["Talco", "Talco-Inc", "TalcoINC2026", "TalcoITN", "Talco ITN", "TalcoITNetworks", "ITNB Talco", "TalcoAdministration", "GroupeTalco"], "url": "{{SITE_URL}}", "email": "talcoitn@gmail.com", "logo": "{{SITE_URL}}icon-512.png", "brand": {"@type": "Brand", "name": "TalcoMusic", "alternateName": ["Talco Music", "MusiqueTalco", "Musique Talco", "TM", "TalcoITN Music", "ITNB Talco Music"]}, "slogan": "Ta musique, partout.", "copyrightNotice": "© ® Talco 2025-2026"}, {"@type": "WebSite", "@id": "{{SITE_URL}}#site", "url": "{{SITE_URL}}", "name": "TalcoMusic", "alternateName": ["Talco Music", "MusiqueTalco", "Musique Talco", "TM", "TalcoITN Music", "ITNB Talco Music"], "description": "TalcoMusic (MusiqueTalco, TM) : lecteur de musique en ligne gratuit de l’écosystème TalcoITN. Écoute, playlists, paroles, mode sombre, appli installable.", "inLanguage": "fr", "publisher": {"@id": "{{SITE_URL}}#org"}}, {"@type": "WebApplication", "@id": "{{SITE_URL}}#app", "name": "TalcoMusic", "alternateName": ["Talco Music", "MusiqueTalco", "Musique Talco", "TM", "TalcoITN Music", "ITNB Talco Music"], "url": "{{SITE_URL}}", "applicationCategory": "MultimediaApplication", "operatingSystem": "Web, iOS, Android", "inLanguage": "fr", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "description": "TalcoMusic (MusiqueTalco, TM) : lecteur de musique en ligne gratuit de l’écosystème TalcoITN. Écoute, playlists, paroles, mode sombre, appli installable.", "image": "{{SITE_URL}}icon-512.png", "featureList": ["Lecteur de musique en ligne", "Playlists personnelles et partagées", "Paroles synchronisées", "Fiches artistes avec photos", "Personnalisation complète (couleurs, fond, liquid glass)", "Application installable (PWA)"], "publisher": {"@id": "{{SITE_URL}}#org"}, "copyrightNotice": "© ® Talco 2025-2026"}]}</script>
+        <script>(function(){var b=location.origin+location.pathname.replace(/[^\/]*$/,'');document.querySelectorAll('link[href*="{{SITE_URL}}"],meta[content*="{{SITE_URL}}"]').forEach(function(e){['href','content'].forEach(function(a){var v=e.getAttribute(a);if(v&&v.indexOf('{{SITE_URL}}')>-1)e.setAttribute(a,v.split('{{SITE_URL}}').join(b));});});})();</script>
+        <meta name="theme-color" content="#0d0614">
+        <meta name="application-name" content="TalcoMusic">
+        <meta name="apple-mobile-web-app-capable" content="yes">
+        <meta name="mobile-web-app-capable" content="yes">
+        <meta name="apple-mobile-web-app-title" content="TalcoMusic">
+        <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+        <link rel="manifest" href="manifest.webmanifest">
+        <link rel="icon" type="image/x-icon" href="favicon.ico">
+        <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+        <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+        <link rel="apple-touch-icon" href="apple-touch-icon.png">
+        <script>(function(){var m=document.querySelector('meta[name="site-name"]');var n=m&&m.content;if(!n||n.indexOf("{{")===0)n="TalcoMusic";window.SITE_NAME=n;if(document.title.indexOf("{{")===0)document.title=n;})();</script>
+<style>html{background:#050507}</style>
+<link rel="preload" as="image" href="https://raw.githubusercontent.com/natlacaxi/itnb-screen/main/file_000000007bec820abe68fbdfca0b00ee.png" media="(orientation: landscape)" fetchpriority="high">
+<link rel="preload" as="image" href="https://raw.githubusercontent.com/natlacaxi/itnb-screen/main/file_00000000a65881f999e07af4977a3071.png" media="(orientation: portrait)" fetchpriority="high">
+<link rel="stylesheet" href="css/001-background.css">
+<link rel="stylesheet" href="css/002-styles.css">
+<link rel="stylesheet" href="css/003-liquid-glass-base.css">
+<link rel="stylesheet" href="css/004-topbar.css">
+<link rel="stylesheet" href="css/005-styles.css">
+<link rel="stylesheet" href="css/006-styles.css">
+<link rel="stylesheet" href="css/007-sidebar.css">
+<link rel="stylesheet" href="css/008-styles.css">
+<link rel="stylesheet" href="css/009-styles.css">
+<link rel="stylesheet" href="css/010-styles.css">
+<link rel="stylesheet" href="css/011-main.css">
+<link rel="stylesheet" href="css/012-styles.css">
+<link rel="stylesheet" href="css/013-styles.css">
+<link rel="stylesheet" href="css/014-styles.css">
+<link rel="stylesheet" href="css/015-styles.css">
+<link rel="stylesheet" href="css/016-volume-row-big-percentage.css">
+<link rel="stylesheet" href="css/017-progress-bar.css">
+<link rel="stylesheet" href="css/018-styles.css">
+<link rel="stylesheet" href="css/019-random-paroles-row.css">
+<link rel="stylesheet" href="css/020-styles.css">
+<link rel="stylesheet" href="css/021-grid.css">
+<link rel="stylesheet" href="css/022-styles.css">
+<link rel="stylesheet" href="css/023-styles.css">
+<link rel="stylesheet" href="css/024-styles.css">
+<link rel="stylesheet" href="css/025-mini-player-bar-gradient-liquid-glass.css">
+<link rel="stylesheet" href="css/026-styles.css">
+<link rel="stylesheet" href="css/027-styles.css">
+<link rel="stylesheet" href="css/028-mini-player-progress-same-size-as-hero.css">
+<link rel="stylesheet" href="css/029-styles.css">
+<link rel="stylesheet" href="css/030-topbar-right-controls.css">
+<link rel="stylesheet" href="css/031-styles.css">
+<link rel="stylesheet" href="css/032-bottom-nav-bar-gradient.css">
+<link rel="stylesheet" href="css/033-styles.css">
+<link rel="stylesheet" href="css/034-styles.css">
+<link rel="stylesheet" href="css/035-overlays.css">
+<link rel="stylesheet" href="css/036-styles.css">
+<link rel="stylesheet" href="css/037-drag-to-close-handle.css">
+<link rel="stylesheet" href="css/038-styles.css">
+<link rel="stylesheet" href="css/039-form.css">
+<link rel="stylesheet" href="css/040-styles.css">
+<link rel="stylesheet" href="css/041-now-playing-full-screen.css">
+<link rel="stylesheet" href="css/042-styles.css">
+<link rel="stylesheet" href="css/043-styles.css">
+<link rel="stylesheet" href="css/044-styles.css">
+<link rel="stylesheet" href="css/045-styles.css">
+<link rel="stylesheet" href="css/046-styles.css">
+<link rel="stylesheet" href="css/047-styles.css">
+<link rel="stylesheet" href="css/048-styles.css">
+<link rel="stylesheet" href="css/049-styles.css">
+<link rel="stylesheet" href="css/050-reduction-agrandissement-en-douceur-pa.css">
+<link rel="stylesheet" href="css/051-adaptation-aux-ecrans-a-faible-hauteur.css">
+<link rel="stylesheet" href="css/052-playlists.css">
+<link rel="stylesheet" href="css/053-all-tracks.css">
+<link rel="stylesheet" href="css/054-styles.css">
+<link rel="stylesheet" href="css/055-search.css">
+<link rel="stylesheet" href="css/056-styles.css">
+<link rel="stylesheet" href="css/057-recherche-moderne.css">
+<link rel="stylesheet" href="css/058-settings.css">
+<link rel="stylesheet" href="css/059-styles.css">
+<link rel="stylesheet" href="css/060-styles.css">
+<link rel="stylesheet" href="css/061-toast.css">
+<link rel="stylesheet" href="css/062-disco-mode.css">
+<link rel="stylesheet" href="css/063-styles.css">
+<link rel="stylesheet" href="css/064-styles.css">
+<link rel="stylesheet" href="css/065-styles.css">
+<link rel="stylesheet" href="css/066-responsive.css">
+<link rel="stylesheet" href="css/067-tablet-7681024.css">
+<link rel="stylesheet" href="css/068-mobile.css">
+<link rel="stylesheet" href="css/069-styles.css">
+<link rel="stylesheet" href="css/070-mini-lecteur-facon-spotify-pochette-ti.css">
+<link rel="stylesheet" href="css/071-styles.css">
+<link rel="stylesheet" href="css/072-styles.css">
+<link rel="stylesheet" href="css/073-modernisation-couche-additive-meme-sty.css">
+<link rel="stylesheet" href="css/074-apple-music-liste-titre-artiste-date-v.css">
+<link rel="stylesheet" href="css/075-plein-ecran-pour-toutes-les-fenetres-i.css">
+<link rel="stylesheet" href="css/076-artistes.css">
+<link rel="stylesheet" href="css/077-consentement-profil-complet-badges.css">
+<link rel="stylesheet" href="css/078-boutons-meme-famille-partout-bien-cent.css">
+<link rel="stylesheet" href="css/079-v6-disposition-facon-apple-music.css">
+<link rel="stylesheet" href="css/080-16-9-paysage-la-liste-des-musiques-app.css">
+<link rel="stylesheet" href="css/081-styles.css">
+<link rel="stylesheet" href="css/082-parametres-liste.css">
+<link rel="stylesheet" href="css/083-v7-pastille-glissante-prenom-rien-ne-d.css">
+<link rel="stylesheet" href="css/084-simple-entoure-si-le-titre-est-deja-da.css">
+<link rel="stylesheet" href="css/085-styles.css">
+<link rel="stylesheet" href="css/086-curseurs-compacts.css">
+<script src="js/001-function.js"></script>
+</head>
+    <body>
+<h1 class="sr-only">TalcoMusic — MusiqueTalco : lecteur de musique en ligne (TalcoITN)</h1>
+<noscript><div style="padding:2rem;font-family:system-ui,sans-serif;color:#fff;background:#0b0b10"><h2>TalcoMusic — MusiqueTalco</h2><p>TalcoMusic est le lecteur de musique en ligne gratuit de l’écosystème TalcoITN (GroupeTalco). Écoute tes titres, crée tes playlists, affiche les paroles et personnalise ton interface. JavaScript est nécessaire pour utiliser le lecteur.</p><p>Contact : talcoitn@gmail.com — © ® Talco 2025-2026.</p></div></noscript>
+<script src="js/002-function.js"></script>
+        <div id="acct" hidden role="dialog" aria-modal="true" aria-label="Mon compte">
+          <div class="ac-card">
+            <button type="button" class="ac-x" id="acClose" aria-label="Fermer">×</button>
+            <h2>Mon compte</h2>
+            <div id="acOut">
+              <p>Entre ton code pour accéder à tes playlists.</p>
+              <input id="acCode" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" maxlength="32" placeholder="Code">
+              <button type="button" class="ac-btn" id="acGo">Connexion</button>
+              <div id="acCreate"><p>Nouveau ? Choisis un code de 6 chiffres.</p><button type="button" class="ac-btn ghost" id="acMk">Créer un compte avec ce code</button></div>
+            </div>
+            <div id="acIn" hidden>
+              <p id="acHello">Connecté ✓</p>
+              <button type="button" class="ac-btn" id="acPl">Gérer mes playlists</button>
+              <button type="button" class="ac-btn ghost" id="acProf">👤 Mon profil &amp; personnalisation complète</button>
+              <details class="ac-det" open id="acChat"><summary>💬 Contacter l’administrateur</summary>
+                <p class="ac-help">Une question, un bug, une idée ? Écris-lui ici : <b>seul l’administrateur</b> lit ton message, et sa réponse s’affiche juste en dessous (reviens plus tard pour la voir).</p>
+                <div id="acThread"></div>
+                <textarea id="acMsg" maxlength="1000" placeholder="Écris ton message…"></textarea>
+                <button type="button" class="ac-btn ghost" id="acSend">Envoyer</button>
+              </details>
+              <div id="acAdmin" hidden><p><b>📥 Messages reçus</b> — écris ta réponse sous chaque message : l’utilisateur la verra dans son compte.</p><div id="acAdminList"></div></div>
+              <button type="button" class="ac-btn ghost" id="acOutBtn">Se déconnecter</button>
+            </div>
+            <div class="ac-err" id="acErr" role="alert"></div>
+          </div>
+        </div>
+<script src="js/003-function.js"></script>
+        <div id="talcoToast" role="status" aria-live="polite"></div>
+        <div id="bg">
+            <div class="orb o1"></div>
+            <div class="orb o2"></div>
+            <div class="orb o3"></div>
+            <div class="orb o4"></div>
+            <div class="orb o5"></div>
+        </div>
+        <canvas id="waveCanvas" style="position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0.28;width:100%;height:100%;"></canvas>
+        <div class="app">
+            <!-- TOPBAR -->
+            <header class="topbar">
+                <button class="sb-toggle" id="sbToggleBtn" onclick="toggleSidebar()" title="Menu">
+                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <line x1="3" y1="6" x2="21" y2="6"/>
+                        <line x1="3" y1="12" x2="21" y2="12"/>
+                        <line x1="3" y1="18" x2="21" y2="18"/>
+                    </svg>
+                </button>
+                <div class="logo-wrap">
+                    <div class="logo-spin">
+                        <img src="icon-192.png" alt="logo" onerror="this.onerror=null; this.src=(window.top&amp;&amp;window.top.TALCO_COSMIC_ART)||this.src;">
+                        <div class="logo-spin-overlay"></div>
+                    </div>
+                    <div class="logo-text">
+                        <span class="brand" data-site-name>TalcoMusic</span>
+                        <span class="sub">TALCO-INC-2026</span>
+                    </div>
+                </div>
+                <div class="topbar-right">
+                    <button type="button" id="talcoWho" class="who-chip" hidden title="Mon profil"></button>
+                    <button class="icon-btn" id="quickSearchBtn" onclick="openSearch()" title="Rechercher">
+                        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <circle cx="11" cy="11" r="8"/>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                        </svg>
+                    </button>
+                    <div class="gear-wrap">
+                        <button class="icon-btn" id="gearBtn" onclick="toggleGearMenu(event)" title="Paramètres">
+                            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="3"/>
+                                <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z"/>
+                            </svg>
+                        </button>
+                        <div class="gear-menu" id="gearMenu">
+                            <button class="gear-menu-item" onclick="closeGearMenu();openSettings()">
+                                <span class="gmi-ico">⚙️</span> Paramètres
+                            </button>
+                            <button class="gear-menu-item" id="navDisco" onclick="toggleDiscoMode();closeGearMenu()">
+                                <span class="gmi-ico">🪩</span> Mode Disco
+                            </button>
+                            <button class="gear-menu-item" onclick="closeGearMenu();openContact()">
+                                <span class="gmi-ico">✉️</span> Contact
+                            </button>
+                            <button class="gear-menu-item" onclick="closeGearMenu();console.log('[Paroles] clic bouton menu, fonction dispo:', !!window.talcoOpenParolesDigicode);if(window.talcoOpenParolesDigicode){window.talcoOpenParolesDigicode();}else{alert('Panneau Paroles non initialisé — regarde la console (F12) pour l\'erreur.');}">
+                                <span class="gmi-ico">🔒</span> Paroles
+                            </button>
+                            <div class="gear-menu-sep"></div>
+                            <button class="gear-menu-item" onclick="closeGearMenu();try{window.top.openModule('music','Blind-test');}catch(e){}">
+                                <span class="gmi-ico">❓</span> Blind-Test
+                            </button>
+                            <button class="gear-menu-item" onclick="closeGearMenu();try{window.top.openModule('intelligence');}catch(e){}">
+                                <span class="gmi-ico">🧠</span> IA
+                            </button>
+                            <button class="gear-menu-item" onclick="closeGearMenu();try{window.top.openModule('music','DJ');}catch(e){}">
+                                <span class="gmi-ico">🎚️</span> DJ Mode
+                            </button>
+                            <div class="gear-menu-sep"></div>
+                            <button class="gear-menu-item" id="gearInstall" style="display:none" onclick="closeGearMenu();window.talcoInstallApp&&window.talcoInstallApp()">
+                                <span class="gmi-ico">📲</span> Installer l’app
+                            </button>
+                            <button class="gear-menu-item" onclick="closeGearMenu();openArtists()">🎤 Artistes</button>
+                            <button class="gear-menu-item" onclick="closeGearMenu();window.talcoAccount&&window.talcoAccount.open()">
+                                <span class="gmi-ico">👤</span> Mon compte
+                            </button>
+                        </div>
+                    </div>
+                    <div class="clock-widget">
+                        <div class="clock-time" id="clockTime">00:00</div>
+                        <div class="clock-date" id="clockDate">—</div>
+                    </div>
+                </div>
+            </header>
+            <!-- SIDEBAR -->
+            <aside class="sidebar" id="sidebar">
+                <div class="sb-nav">
+                    <div class="sb-nav-item active" onclick="showSection('home',event)">
+                        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
+                            <polyline points="9 22 9 12 15 12 15 22"/>
+                        </svg>
+                        Accueil
+    
+                    </div>
+                    <div class="sb-nav-item" onclick="openAllTracks()">
+                        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path d="M9 18V5l12-2v13"/>
+                            <circle cx="6" cy="18" r="3"/>
+                            <circle cx="18" cy="16" r="3"/>
+                        </svg>
+                        Titres
+    
+                    </div>
+                    <div class="sb-nav-item" onclick="openArtists()">
+                        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/></svg>
+                        Artistes
+                    </div>
+                </div>
+                <div class="sb-section-label">
+                    Bibliothèque <span class="sb-count" id="sbCount">0</span>
+                </div>
+                <div class="sb-list" id="sbList"></div>
+                <div class="sb-section-label" id="sbTotalDuration" style="opacity:.7;font-size:.72rem;padding-top:6px;">Durée totale : calcul en cours…</div>
+            </aside>
+            <!-- MAIN -->
+            <main class="main" id="mainContent">
+                <div class="hero" id="hero">
+                    <div class="hero-bg-glow" id="heroGlow"></div>
+                    <div class="art-stage">
+                        <div class="art-rings">
+                            <div class="art-ring"></div>
+                            <div class="art-ring"></div>
+                            <div class="art-ring"></div>
+                        </div>
+                        <div class="art-box" id="heroArt" onclick="openNowPlaying()"></div>
+                    </div>
+                    <div class="hero-info">
+                        <div class="hero-title" id="heroTitle" style="display:none;">Sélectionne un titre</div>
+                        <div class="hero-suggest" id="heroSuggest" style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.3rem;"></div>
+                        <div class="hero-artist" id="heroArtist">—</div>
+                        <div class="hero-date" id="heroDate"></div>
+                        <div class="action-row">
+                            <div class="random-btn" onclick="playRandomTrack()">
+                                <div class="random-dot"></div>
+                                🎲 Aléatoire
+        
+                            </div>
+                            <button class="paroles-btn" id="parolesToggleBtn" onclick="openLyricsBig()">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+                                Paroles
+                            </button>
+                        </div>
+                        <div class="prog-row">
+                            <span class="t-lbl" id="tCur">0:00</span>
+                            <div class="prog-track" id="progTrack">
+                                <div class="prog-fill" id="progFill" style="width:0%"></div>
+                            </div>
+                            <span class="t-lbl" id="tTot">0:00</span>
+                        </div>
+                        <div class="ctrl-row">
+                            <button class="cbtn" id="shuffleBtn" title="Aléatoire">
+                                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <polyline points="16 3 21 3 21 8"/>
+                                    <line x1="4" y1="20" x2="21" y2="3"/>
+                                    <polyline points="21 16 21 21 16 21"/>
+                                    <line x1="4" y1="4" x2="9" y2="9"/>
+                                </svg>
+                            </button>
+                            <button class="cbtn" id="prevBtn">
+                                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <polygon points="19 20 9 12 19 4 19 20"/>
+                                    <line x1="5" y1="19" x2="5" y2="5"/>
+                                </svg>
+                            </button>
+                            <button class="pbtn" id="playBtn">
+                                <svg id="playIco" fill="currentColor" viewBox="0 0 24 24">
+                                    <polygon points="5 3 19 12 5 21 5 3"/>
+                                </svg>
+                            </button>
+                            <button class="cbtn" id="nextBtn">
+                                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <polygon points="5 4 15 12 5 20 5 4"/>
+                                    <line x1="19" y1="5" x2="19" y2="19"/>
+                                </svg>
+                            </button>
+                            <button class="cbtn" id="repeatBtn" title="Répéter">
+                                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <polyline points="17 1 21 5 17 9"/>
+                                    <path d="M3 11V9a4 4 0 014-4h14"/>
+                                    <polyline points="7 23 3 19 7 15"/>
+                                    <path d="M21 13v2a4 4 0 01-4 4H3"/>
+                                </svg>
+                            </button>
+                            <div class="vol-row">
+                                <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="color:var(--muted)">
+                                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                                    <path d="M19.07 4.93a10 10 0 010 14.14M15.54 8.46a5 5 0 010 7.07"/>
+                                </svg>
+                                <input type="range" class="vol-sl" id="volHero" min="0" max="1" step="0.01" value="0.8">
+                                <span class="vol-pct" id="volPct">80%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.85rem;flex-wrap:wrap;gap:0.5rem;">
+                    <div class="sect-title" id="sectTitle" style="margin-bottom:0;">Tous les titres</div>
+                    <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
+                        <button onclick="exitPlaylist()" id="exitPlBtn" style="display:none;padding:0.25rem 0.8rem;border-radius:100px;border:1px solid rgba(255,255,255,0.35);background:rgba(255,255,255,0.14);color:#fff;font-size:0.7rem;font-weight:700;font-family:'DM Sans',sans-serif;cursor:pointer;">⬅ Sortir</button>
+                        <button onclick="sortTracks('title')" id="sortTitleBtn" style="padding:0.25rem 0.65rem;border-radius:100px;border:1px solid rgba(255,255,255,0.14);background:rgba(255,255,255,0.07);color:var(--muted);font-size:0.7rem;font-family:'DM Sans',sans-serif;cursor:pointer;backdrop-filter:blur(14px);transition:all 0.18s;">A→Z titre</button>
+                        <button onclick="sortTracks('artist')" id="sortArtistBtn" style="padding:0.25rem 0.65rem;border-radius:100px;border:1px solid rgba(255,255,255,0.14);background:rgba(255,255,255,0.07);color:var(--muted);font-size:0.7rem;font-family:'DM Sans',sans-serif;cursor:pointer;backdrop-filter:blur(14px);transition:all 0.18s;">A→Z artiste</button>
+                    </div>
+                </div>
+                <div class="tracks-grid" id="grid"></div>
+            </main>
+            <!-- MINI PLAYER -->
+            <div class="mini-player" id="miniPlayer">
+                <div class="mp-art" id="mpArt" onclick="openNowPlaying()"></div>
+                <div class="mp-info" onclick="openNowPlaying()">
+                    <div class="mp-title" id="mpName">—</div>
+                    <div class="mp-artist" id="mpArtist">—</div>
+                </div>
+                <div class="mp-center">
+                    <div class="mp-btns">
+                        <button class="mp-cbtn" onclick="prevTrack()">
+                            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <polygon points="19 20 9 12 19 4 19 20"/>
+                                <line x1="5" y1="19" x2="5" y2="5"/>
+                            </svg>
+                        </button>
+                        <button class="mp-pbtn" onclick="togglePlay()">
+                            <svg id="mpPlayIco" fill="currentColor" viewBox="0 0 24 24">
+                                <polygon points="5 3 19 12 5 21 5 3"/>
+                            </svg>
+                        </button>
+                        <button class="mp-cbtn" onclick="nextTrack()">
+                            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <polygon points="5 4 15 12 5 20 5 4"/>
+                                <line x1="19" y1="5" x2="19" y2="19"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="mp-prog-wrap">
+                        <span class="mp-prog-time" id="mpCurTime">0:00</span>
+                        <div class="mp-prog" id="mpProg">
+                            <div class="mp-prog-fill" id="mpProgFill" style="width:0%"></div>
+                        </div>
+                        <span class="mp-prog-time" id="mpTotTime">0:00</span>
+                    </div>
+                </div>
+                <div class="mp-right">
+                    <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="color:var(--muted)">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                    </svg>
+                    <input type="range" class="mp-vol" id="volMp" min="0" max="1" step="0.01" value="0.8">
+                    <span class="mp-vol-pct" id="mpVolPct">80%</span>
+                </div>
+            </div>
+        </div>
+        <!-- end .app -->
+        <audio id="aud" preload="auto"></audio>
+        <div class="toast" id="toast"></div>
+        <!-- ══ NOW PLAYING ══ -->
+        <div id="npOverlay">
+            <div class="np-bg"></div>
+            <div class="np-header">
+                <button class="np-close" onclick="closeNowPlaying()">
+                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="18" height="18">
+                        <polyline points="6 9 12 15 18 9"/>
+                    </svg>
+                </button>
+                <span class="np-label">En lecture</span>
+                <button class="np-close" onclick="closeNowPlaying();showSection('home',null);" title="Accueil">
+                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="16" height="16">
+                        <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="np-body" id="npBody">
+                <div class="np-art-wrap" id="npArtWrap">
+                    <div class="np-art-waves">
+                        <div class="np-art-wave-ring"></div>
+                        <div class="np-art-wave-ring"></div>
+                        <div class="np-art-wave-ring"></div>
+                    </div>
+                    <div class="np-art" id="npArt"></div>
+                </div>
+                <div class="np-meta">
+                    <div class="np-title" id="npTitle">—</div>
+                    <div class="np-artist" id="npArtist">—</div>
+                    <div class="np-date" id="npDate"></div>
+                </div>
+                <div class="np-prog-wrap" id="npProgWrap">
+                    <div class="np-prog-track" id="npProgTrack">
+                        <div class="np-prog-fill" id="npProgFill" style="width:0%">
+                            <div class="np-prog-thumb"></div>
+                        </div>
+                    </div>
+                    <div class="np-times">
+                        <span id="npCur">0:00</span>
+                        <span id="npTot">0:00</span>
+                    </div>
+                </div>
+                <div class="np-ctrl">
+                    <button class="np-cbtn" id="npShuffleBtn">
+                        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <polyline points="16 3 21 3 21 8"/>
+                            <line x1="4" y1="20" x2="21" y2="3"/>
+                            <polyline points="21 16 21 21 16 21"/>
+                            <line x1="4" y1="4" x2="9" y2="9"/>
+                        </svg>
+                    </button>
+                    <button class="np-cbtn" onclick="prevTrack()">
+                        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <polygon points="19 20 9 12 19 4 19 20"/>
+                            <line x1="5" y1="19" x2="5" y2="5"/>
+                        </svg>
+                    </button>
+                    <button class="np-pbtn" onclick="togglePlay()">
+                        <svg id="npPlayIco" fill="currentColor" viewBox="0 0 24 24">
+                            <polygon points="5 3 19 12 5 21 5 3"/>
+                        </svg>
+                    </button>
+                    <button class="np-cbtn" onclick="nextTrack()">
+                        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <polygon points="5 4 15 12 5 20 5 4"/>
+                            <line x1="19" y1="5" x2="19" y2="19"/>
+                        </svg>
+                    </button>
+                    <button class="np-cbtn" id="npRepeatBtn">
+                        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <polyline points="17 1 21 5 17 9"/>
+                            <path d="M3 11V9a4 4 0 014-4h14"/>
+                            <polyline points="7 23 3 19 7 15"/>
+                            <path d="M21 13v2a4 4 0 01-4 4H3"/>
+                        </svg>
+                    </button>
+                </div>
+                <button class="np-lyrics-navback" id="npLyricsNavBack" type="button" onclick="closeLyricsBig()" title="Réduire les paroles">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><polyline points="18 15 12 9 6 15"/></svg>
+                    <span>Réduire</span>
+                </button>
+                <div class="np-lyrics" id="npLyrics">
+                    <div class="np-lyrics-inner" id="npLyricsInner">
+                        <div class="np-lyrics-header">Paroles</div>
+                        <div class="np-lyrics-text">Aucune paroles pour le moment</div>
+                    </div>
+                </div>
+                <button class="np-lyrics-navbottom" id="npLyricsNavBottom" type="button" onclick="closeLyricsBig()" title="Réduire les paroles">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><polyline points="6 9 12 15 18 9"/></svg>
+                    <span>Réduire</span>
+                </button>
+            </div>
+        </div>
+        <div class="overlay" id="overlayPlaylists" onclick="closeSheet(this)">
+            <div class="sheet playlist-sheet" onclick="event.stopPropagation()">
+                <div class="sheet-handle" id="plHandle"></div>
+                <div class="sheet-header">
+                    <div class="sheet-title">🎧 Mes Playlists</div>
+                    <button class="sheet-nav-btn" onclick="closeSheet(document.getElementById('overlayPlaylists'))">
+                        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <line x1="18" y1="6" x2="6" y2="18"/>
+                            <line x1="6" y1="6" x2="18" y2="18"/>
+                        </svg>
+                    </button>
+                </div>
+                <div id="playlistGrid"></div>
+                <div id="playlistTracks" style="display:none;">
+                    <div class="sheet-header" style="margin-bottom:0.8rem;">
+                        <button class="sheet-nav-btn" onclick="showPlaylistList()">
+                            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <polyline points="15 18 9 12 15 6"/>
+                            </svg>
+                        </button>
+                        <div class="sheet-title" id="plTitle" style="margin-bottom:0;"></div>
+                        <button class="sheet-nav-btn" onclick="closeSheet(document.getElementById('overlayPlaylists'))">
+                            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <line x1="18" y1="6" x2="6" y2="18"/>
+                                <line x1="6" y1="6" x2="18" y2="18"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="all-tracks-list" id="plTracksList"></div>
+                </div>
+            </div>
+        </div>
+        <!-- ══ ARTISTES ══ -->
+        <div class="overlay" id="overlayArtists" onclick="closeSheet(this)">
+            <div class="sheet" onclick="event.stopPropagation()" style="max-height:92vh;overflow-y:auto">
+                <div class="sheet-handle"></div>
+                <div class="sheet-header">
+                    <button class="sheet-nav-btn" id="arBack" style="display:none" onclick="openArtists()" aria-label="Retour">←</button>
+                    <div class="sheet-title" id="arTitle">🎤 Artistes</div>
+                    <button class="sheet-nav-btn" onclick="closeSheet(document.getElementById('overlayArtists'))" aria-label="Fermer">✕</button>
+                </div>
+                <div id="arBody"></div>
+            </div>
+        </div>
+        <!-- ══ ALL TRACKS ══ -->
+        <div class="overlay" id="overlayAllTracks" onclick="closeSheet(this)">
+            <div class="sheet" onclick="event.stopPropagation()" id="allTracksSheet">
+                <div class="sheet-handle" id="atHandle"></div>
+                <div class="sheet-header">
+                    <div class="sheet-title">
+                        🎵 Toutes les musiques <span style="font-size:0.72rem;font-weight:400;color:var(--muted)" id="atCount"></span>
+                    </div>
+                    <button class="sheet-nav-btn" onclick="plSelectMode ? cancelPlaylistCreation() : closeSheet(document.getElementById('overlayAllTracks'))">
+                        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <line x1="18" y1="6" x2="6" y2="18"/>
+                            <line x1="6" y1="6" x2="18" y2="18"/>
+                        </svg>
+                    </button>
+                </div>
+                <div class="all-tracks-list" id="allTracksList"></div>
+            </div>
+        </div>
+        <!-- ══ SEARCH ══ -->
+        <div class="overlay center" id="overlaySearch" onclick="closeSheet(this)">
+            <div class="search-overlay-bar" onclick="event.stopPropagation()">
+                <div class="sr-top">
+                    <div class="sr-field" id="srField">
+                        <svg class="sr-ico" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                        <input type="text" id="searchOverlayInput" placeholder="Titre, artiste, année…" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search">
+                        <button class="sr-clear" id="srClear" type="button" aria-label="Effacer">✕</button>
+                    </div>
+                    <button class="sheet-nav-btn" onclick="closeSheet(document.getElementById('overlaySearch'))">
+                        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <line x1="18" y1="6" x2="6" y2="18"/>
+                            <line x1="6" y1="6" x2="18" y2="18"/>
+                        </svg>
+                    </button>
+                </div>
+                <div class="sr-scopes" id="srScopes">
+                    <button class="sr-scope active" data-scope="all" type="button">Tout</button>
+                    <button class="sr-scope" data-scope="title" type="button">Titres</button>
+                    <button class="sr-scope" data-scope="artist" type="button">Artistes</button>
+                </div>
+                <div class="search-quick-actions">
+                    <button class="sqa-btn" onclick="closeSheet(document.getElementById('overlaySearch'));openAllTracks()">
+                        📀 Liste des Musiques
+                    </button>
+                    <button class="sqa-btn" onclick="closeSheet(document.getElementById('overlaySearch'));openPlaylists()">
+                        🎧 Playlist
+                    </button>
+                    <button class="sqa-btn" onclick="srSurprise()">
+                        🎲 Surprends-moi
+                    </button>
+                </div>
+                <div class="search-results" id="searchOverlayResults"></div>
+            </div>
+        </div>
+        <!-- ══ IMPORT ══ -->
+        <div class="overlay center" id="overlayImport" onclick="closeSheet(this)">
+            <div class="modal" onclick="event.stopPropagation()">
+                <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.8rem;">
+                    <div class="modal-title" style="flex:1;margin-bottom:0;">🔄 Importer un son</div>
+                    <button class="sheet-nav-btn" onclick="closeSheet(document.getElementById('overlayImport'))">
+                        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <line x1="18" y1="6" x2="6" y2="18"/>
+                            <line x1="6" y1="6" x2="18" y2="18"/>
+                        </svg>
+                    </button>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Titre</label>
+                    <input type="text" class="form-input" id="impTitle" placeholder="Nom du titre…">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Artiste</label>
+                        <input type="text" class="form-input" id="impArtist" placeholder="Artiste…">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Année</label>
+                        <input type="text" class="form-input" id="impDate" placeholder="2024…">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">URL Audio</label>
+                    <input type="url" class="form-input" id="impUrl" placeholder="https://…">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Emoji 🎵</label>
+                    <input type="text" class="form-input" id="impEmoji" placeholder="🎵" maxlength="2">
+                </div>
+                <button class="btn-primary" onclick="doImport()">✅ Ajouter</button>
+            </div>
+        </div>
+        <!-- ══ SETTINGS ══ -->
+        <div class="overlay center" id="overlaySettings" onclick="closeSheet(this)">
+            <div class="modal" onclick="event.stopPropagation()" style="max-height:92vh;overflow-y:auto;width:min(720px,calc(100vw - 1.5rem));border-radius:28px;">
+                <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.8rem;">
+                    <div class="modal-title" style="flex:1;margin-bottom:0;">⚙️ Paramètres</div>
+                    <button class="sheet-nav-btn" onclick="closeSheet(document.getElementById('overlaySettings'))">
+                        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <line x1="18" y1="6" x2="6" y2="18"/>
+                            <line x1="6" y1="6" x2="18" y2="18"/>
+                        </svg>
+                    </button>
+                </div>
+                <div class="settings-section">
+                    <div class="settings-section-label">🎨 Apparence</div>
+                    <div class="settings-item">
+                        <div class="settings-item-left">
+                            <div class="settings-item-icon" style="background:rgba(167,139,250,0.15)">🌊</div>
+                            <div>
+                                <div class="settings-item-title">Vagues animées</div>
+                                <div class="settings-item-sub">Fond dynamique</div>
+                            </div>
+                        </div>
+                        <label class="toggle">
+                            <input type="checkbox" id="settingWaves" checked onchange="toggleWaves(this.checked)">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="settings-item">
+                        <div class="settings-item-left">
+                            <div class="settings-item-icon" style="background:rgba(56,189,248,0.15)">🔮</div>
+                            <div>
+                                <div class="settings-item-title">Orbes de couleur</div>
+                                <div class="settings-item-sub">Arrière-plan dynamique</div>
+                            </div>
+                        </div>
+                        <label class="toggle">
+                            <input type="checkbox" id="settingOrbs" checked onchange="toggleOrbs(this.checked)">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="settings-item">
+                        <div class="settings-item-left">
+                            <div class="settings-item-icon" style="background:rgba(251,146,60,0.15)">🎨</div>
+                            <div>
+                                <div class="settings-item-title">Couleur accentuation</div>
+                            </div>
+                        </div>
+                        <select class="settings-select" onchange="setAccentColor(this.value)">
+                            <option value="#a78bfa">Violet</option>
+                            <option value="#f472b6">Rose</option>
+                            <option value="#38bdf8">Bleu</option>
+                            <option value="#34d399">Vert</option>
+                            <option value="#fb923c">Orange</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="settings-section">
+                    <div class="settings-section-label">🎵 Lecture</div>
+                    <div class="settings-item">
+                        <div class="settings-item-left">
+                            <div class="settings-item-icon" style="background:rgba(52,211,153,0.15)">🔀</div>
+                            <div>
+                                <div class="settings-item-title">Lecture aléatoire</div>
+                            </div>
+                        </div>
+                        <label class="toggle">
+                            <input type="checkbox" id="settingShuffle" onchange="setShuffle(this.checked)">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="settings-item">
+                        <div class="settings-item-left">
+                            <div class="settings-item-icon" style="background:rgba(244,114,182,0.15)">🔁</div>
+                            <div>
+                                <div class="settings-item-title">Répéter</div>
+                            </div>
+                        </div>
+                        <label class="toggle">
+                            <input type="checkbox" id="settingRepeat" onchange="setRepeat(this.checked)">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="settings-item">
+                        <div class="settings-item-left">
+                            <div class="settings-item-icon" style="background:rgba(251,146,60,0.15)">⏩</div>
+                            <div>
+                                <div class="settings-item-title">Vitesse de lecture</div>
+                            </div>
+                        </div>
+                        <select class="settings-select" onchange="document.getElementById('aud').playbackRate=parseFloat(this.value)">
+                            <option value="0.75">0.75×</option>
+                            <option value="1" selected>1×</option>
+                            <option value="1.25">1.25×</option>
+                            <option value="1.5">1.5×</option>
+                            <option value="2">2×</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="settings-section">
+                    <div class="settings-section-label">🪩 Effets</div>
+                    <div class="settings-item" onclick="toggleDiscoMode()">
+                        <div class="settings-item-left">
+                            <div class="settings-item-icon" style="background:rgba(244,114,182,0.2)">🪩</div>
+                            <div>
+                                <div class="settings-item-title">Mode Soirée Tuff Maxi</div>
+                                <div class="settings-item-sub">Disco</div>
+                            </div>
+                        </div>
+                        <label class="toggle">
+                            <input type="checkbox" id="settingDisco">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+                <div class="settings-section">
+                    <div class="settings-section-label">⬇️ Bibliothèque</div>
+                    <div class="settings-item" onclick="exportLibrary()">
+                        <div class="settings-item-left">
+                            <div class="settings-item-icon" style="background:rgba(52,211,153,0.15)">📤</div>
+                            <div>
+                                <div class="settings-item-title">Exporter la bibliothèque</div>
+                                <div class="settings-item-sub">JSON</div>
+                            </div>
+                        </div>
+                        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="15" height="15" style="color:var(--muted)">
+                            <polyline points="9 18 15 12 9 6"/>
+                        </svg>
+                    </div>
+                    <div class="settings-item" onclick="document.getElementById('libImportFile').click()">
+                        <div class="settings-item-left">
+                            <div class="settings-item-icon" style="background:rgba(56,189,248,0.15)">📥</div>
+                            <div>
+                                <div class="settings-item-title">Importer une bibliothèque</div>
+                                <div class="settings-item-sub">Fichier JSON</div>
+                            </div>
+                        </div>
+                        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="15" height="15" style="color:var(--muted)">
+                            <polyline points="9 18 15 12 9 6"/>
+                        </svg>
+                    </div>
+                    <input type="file" id="libImportFile" accept=".json" style="display:none">
+                    <div class="settings-item" onclick="downloadCurrentTrack()">
+                        <div class="settings-item-left">
+                            <div class="settings-item-icon" style="background:rgba(167,139,250,0.15)">🎵</div>
+                            <div>
+                                <div class="settings-item-title">Télécharger le titre en cours</div>
+                                <div class="settings-item-sub" id="settingCurrentTitle">—</div>
+                            </div>
+                        </div>
+                        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="15" height="15" style="color:var(--muted)">
+                            <polyline points="9 18 15 12 9 6"/>
+                        </svg>
+                    </div>
+                    <div class="settings-item" onclick="clearAllData()">
+                        <div class="settings-item-left">
+                            <div class="settings-item-icon" style="background:rgba(248,113,113,0.15)">🗑️</div>
+                            <div>
+                                <div class="settings-item-title">Réinitialiser</div>
+                                <div class="settings-item-sub">Effacer toutes les données</div>
+                            </div>
+                        </div>
+                        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="15" height="15" style="color:#f87171">
+                            <polyline points="9 18 15 12 9 6"/>
+                        </svg>
+                    </div>
+                </div>
+                <div class="settings-section">
+                    <div class="settings-section-label">ℹ️ À propos</div>
+                    <div class="settings-item" style="cursor:default;">
+                        <div class="settings-item-left">
+                            <div class="settings-item-icon" style="background:rgba(56,189,248,0.15)">🚀</div>
+                            <div>
+                                <div class="settings-item-title" data-site-name>TalcoMusic</div>
+                                <div class="settings-item-sub">Liquid Glass · TALCO-INC-2026</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- ══ CONTACT ══ -->
+        <div class="overlay center" id="overlayContact" onclick="closeSheet(this)">
+            <div class="modal" onclick="event.stopPropagation()">
+                <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:1rem;">
+                    <div class="modal-title" style="flex:1;margin-bottom:0;">✉️ Contact</div>
+                    <button class="sheet-nav-btn" onclick="closeSheet(document.getElementById('overlayContact'))">
+                        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <line x1="18" y1="6" x2="6" y2="18"/>
+                            <line x1="6" y1="6" x2="18" y2="18"/>
+                        </svg>
+                    </button>
+                </div>
+                <div style="text-align:center;padding:1.5rem 0;">
+                    <div style="font-size:3rem;margin-bottom:0.8rem;">📬</div>
+                    <div style="font-size:1rem;font-weight:600;margin-bottom:0.5rem;">Envoyer un mail</div>
+                    <p style="font-size:0.82rem;color:var(--muted);margin-bottom:1.4rem;">Pour toute demande de musique ou contact :</p>
+                    <a href="mailto:contact@exemple.invalid" class="btn-primary" style="display:block;text-decoration:none;text-align:center;">📧 contact@exemple.invalid
+      </a>
+                </div>
+            </div>
+        </div>
+        <div class="disco-flash" id="discoFlash" style="display:none;"></div>
+        <div class="disco-strobe" id="discoStrobe" style="display:none;"></div>
+<script src="data/pistes-1.js"></script>
+<script src="data/pistes-2.js"></script>
+<script src="data/pistes-3.js"></script>
+<script src="data/pistes-4.js"></script>
+<script src="data/pistes-5.js"></script>
+<script src="js/004-fn-resizewave.js"></script>
+<script src="js/005-fn-initdragclose.js"></script>
+<script src="js/006-fn-defaultorder.js"></script>
+<script src="js/007-fn-ti.js"></script>
+<script src="js/008-fn-saveuserplaylist.js"></script>
+<script src="js/009-fn-toggleplselection.js"></script>
+<script src="js/010-fn-fmt.js"></script>
+<script src="js/011-fn-fmttotalduration.js"></script>
+<script src="js/012-fn-fmtdate.js"></script>
+<script src="js/013-fn-artistmap.js"></script>
+<script src="js/014-fn-deezerphoto.js"></script>
+<script src="js/015-fn-setpicimg.js"></script>
+<script src="js/016-fn-openartist.js"></script>
+<script src="js/017-fn-notifycosmicclosed.js"></script>
+<script src="js/018-fn-cosmicsetmarqueetext.js"></script>
+<script src="js/019-fn-cosmiccomputelikelynextidx.js"></script>
+<script src="js/020-fn-updateui.js"></script>
+<script src="js/021-fn-renderlyrics.js"></script>
+<script src="js/022-fn-paintstaticlyrics.js"></script>
+<script src="js/023-fn-closelyricsbig.js"></script>
+<script src="js/024-fn-updateicons.js"></script>
+<script src="js/025-fn-playtrack.js"></script>
+<script src="js/026-fn-toggleplay.js"></script>
+<script src="js/027-fn-prevtrack.js"></script>
+<script src="js/028-fn-updatenpshrink.js"></script>
+<script src="js/029-fn-opennowplaying.js"></script>
+<script src="js/030-fn-artistkey.js"></script>
+<script src="js/031-fn-appendartistsection.js"></script>
+<script src="js/032-fn-refreshcentralpanel.js"></script>
+<script src="js/033-fn-openplaylist.js"></script>
+<script src="js/034-fn-editplaylist.js"></script>
+<script src="js/035-fn-openalltracks.js"></script>
+<script src="js/036-fn-togglegearmenu.js"></script>
+<script src="js/037-fn-srparse.js"></script>
+<script src="js/038-fn-srmark.js"></script>
+<script src="js/039-fn-srdidyoumean.js"></script>
+<script src="js/040-fn-srplay.js"></script>
+<script src="js/041-fn-srreset.js"></script>
+<script src="js/042-fn-srrun.js"></script>
+<script src="js/043-fn-openimport.js"></script>
+<script src="js/044-fn-opensettings.js"></script>
+<script src="js/045-fn-opencontact.js"></script>
+<script src="js/046-fn-sorttracks.js"></script>
+<script src="js/047-fn-showtoast.js"></script>
+<script src="js/048-fn-togglediscomode.js"></script>
+<script src="js/049-fn-spawnconfetti.js"></script>
+<script src="js/050-fn-cosmicmediaartwork.js"></script>
+<script src="js/051-fn-cosmicmediasessionupdate.js"></script>
+<script src="js/052-fn-metastep.js"></script>
+<script src="js/053-fn-wikiphoto.js"></script>
+<script src="js/054-fn-openaddtoplaylist.js"></script>
+<script src="js/055-fn-startplaylistcreation.js"></script>
+<script src="js/056-fn-openplaylist.js"></script>
+<script src="js/057-const-wavecanvas-document-getelementby.js"></script>
+<script src="js/058-drawwaves.js"></script>
+<script src="js/059-const-tracks-concat-apply-window-track.js"></script>
+<script src="js/060-const-homerank-function-const-a-tracks.js"></script>
+<script src="js/061-let-cosmicdb-null-cosmicuid-null-cosmi.js"></script>
+<script src="js/062-let-totaldurationcomputed-false.js"></script>
+<script src="js/063-const-cosmicmqels.js"></script>
+<script src="js/064-let-lyricsbigwanted-false.js"></script>
+<script src="js/065-aud-addeventlistener-ended.js"></script>
+<script src="js/066-document-getelementbyid-playbtn-addeve.js"></script>
+<script src="js/067-document-addeventlistener-keydown-e.js"></script>
+<script src="js/068-const-artist-emoji-jul-gims-davidguett.js"></script>
+<script src="js/069-let-srwords-null.js"></script>
+<script src="js/070-let-toasttimer-null.js"></script>
+<script src="js/071-const-cosmicmediaartcache.js"></script>
+<script src="js/072-const-metabusy-new-set.js"></script>
+<script src="js/073-function-tabbar.js"></script>
+<script src="js/074-const-lg-function.js"></script>
+<script src="js/075-window-talcolg-lg.js"></script>
+    
+<!-- LEGAL-BAR -->
+<div id="itn-legal-bar" style="position:fixed;right:8px;bottom:calc(6px + env(safe-area-inset-bottom,0px));z-index:2147483000;font:11px/1.3 system-ui,-apple-system,'Segoe UI',sans-serif;background:rgba(10,10,18,.82);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:4px 11px;white-space:nowrap;max-width:calc(100vw - 16px);overflow:hidden"><a href="#" onclick="window.talcoShowTerms&amp;&amp;window.talcoShowTerms('priv');return false" style="color:#d6d4ee;text-decoration:none">Confidentialité</a> · <a href="#" onclick="window.talcoShowTerms&amp;&amp;window.talcoShowTerms('cgu');return false" style="color:#d6d4ee;text-decoration:none">Conditions</a> · <a href="#" onclick="window.talcoShowTerms&amp;&amp;window.talcoShowTerms('legal');return false" style="color:#d6d4ee;text-decoration:none">Mentions légales</a> · <a href="#" onclick="window.talcoShowTerms&amp;&amp;window.talcoShowTerms('cook');return false" style="color:#d6d4ee;text-decoration:none">Cookies</a></div>
+<!-- /LEGAL-BAR -->
+<script>(function(){var b=document.getElementById('itn-legal-bar'),m=document.querySelector('main');if(b&&m){var c=document.createElement('span');c.className='lg-copy';c.textContent='© ® Talco 2025-2026 · GroupeTalco · TalcoMusic2026';b.appendChild(c);b.classList.add('in-page');m.appendChild(b);}})();</script>
+</body>
+</html>

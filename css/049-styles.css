@@ -1,0 +1,43 @@
+            .np-lyrics-inner p {
+                font-family: 'DM Sans',sans-serif;
+                font-size: 1.15rem;
+                line-height: 1.9;
+                font-weight: 600;
+                letter-spacing: 0.01em;
+                color: rgba(255,255,255,0.38);
+                margin: 0 0 1.1rem;
+                transition: color 0.35s ease, transform 0.35s ease, opacity 0.35s ease;
+                transform: scale(0.97);
+            }
+
+            .np-lyrics-inner p.past {
+                color: rgba(255,255,255,0.22);
+            }
+
+            .np-lyrics-inner p.active {
+                color: var(--text);
+                transform: scale(1.04);
+            }
+
+            .np-lyrics-inner p.np-lyrics-chorus {
+                background: linear-gradient(135deg,rgba(255,255,255,0.35),rgba(255,255,255,0.35));
+                -webkit-background-clip: text;
+                background-clip: text;
+                color: transparent;
+                font-size: 1.28rem;
+                font-weight: 800;
+            }
+
+            .np-lyrics-inner p.np-lyrics-chorus.past {
+                background: linear-gradient(135deg,rgba(255,255,255,0.16),rgba(255,255,255,0.16));
+                -webkit-background-clip: text;
+                background-clip: text;
+            }
+
+            .np-lyrics-inner p.np-lyrics-chorus.active {
+                background: linear-gradient(135deg,var(--c1),var(--c2));
+                -webkit-background-clip: text;
+                background-clip: text;
+                transform: scale(1.06);
+            }
+

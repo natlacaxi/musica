@@ -1,0 +1,43 @@
+            .mp-btns {
+                display: flex;
+                align-items: center;
+                gap: 0.6rem;
+            }
+
+            .mp-cbtn {
+                background: none;
+                border: none;
+                cursor: pointer;
+                color: var(--muted);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 4px;
+                border-radius: 50%;
+                transition: all 0.2s;
+            }
+
+            .mp-cbtn:hover {
+                color: var(--text);
+                transform: scale(1.1);
+            }
+
+            .mp-cbtn svg {
+                width: 19px;
+                height: 19px;
+            }
+
+            .mp-pbtn {
+                width: 42px;
+                height: 42px;
+                border-radius: 50%;
+                background: var(--text);
+                border: none;
+                cursor: pointer;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                transition: all 0.18s;
+                box-shadow: 0 2px 14px rgba(167,139,250,0.35);
+            }
+

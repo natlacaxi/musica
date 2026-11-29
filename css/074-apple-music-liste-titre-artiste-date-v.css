@@ -1,0 +1,39 @@
+#acct .ac-err.ok{color:#34d399}
+#acct .ac-row{margin:.5rem 0;padding:.6rem .7rem;border-radius:14px;background:rgba(255,255,255,.06)}
+#acct .ac-row b{font-size:.74rem}
+#acct .ac-row button{border:0;background:none;color:#fb7185;font-size:.75rem;padding:0}
+
+/* ── Apple Music : liste Titre / Artiste / Date (verre liquide conservé) ── */
+:root{--c1:#fa2d48}
+.tracks-grid.am-list{display:block;padding:0}
+.trow{display:grid;grid-template-columns:44px minmax(0,2.4fr) minmax(0,1.4fr) 104px;align-items:center;gap:12px;padding:7px 14px;border-radius:10px;cursor:pointer;border-bottom:1px solid rgba(255,255,255,.07);transition:background .15s}
+.trow:hover{background:rgba(255,255,255,.1)}
+.am-list>.trow:nth-child(odd):not(.trow-head){background:rgba(255,255,255,.035)}
+.am-list>.trow:hover{background:rgba(255,255,255,.1)}
+.trow-head{position:sticky;top:0;z-index:3;font-size:.72rem;font-weight:600;color:var(--muted);background:rgba(13,6,20,.78);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);cursor:default;border-bottom:1px solid rgba(255,255,255,.18);border-radius:0}
+.trow-head .tr-t,.trow-head .tr-a{cursor:pointer}
+.tr-t{display:flex;align-items:center;gap:12px;min-width:0}
+.tr-txt{min-width:0}
+.tr-cov{width:40px;height:40px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;font-size:1.05rem;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+.tr-tt,.tr-a,.tr-d{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.88rem}
+.tr-a,.tr-d{color:var(--muted)}
+.trow:not(.trow-head) .tr-a:hover{color:#fa2d48;text-decoration:underline}
+.tr-sub{display:none;font-size:.76rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tr-n{text-align:center;color:var(--muted);font-size:.85rem;position:relative}
+.tr-n .pl{display:none;width:14px;height:14px;margin:auto;color:#fa2d48}
+.trow:not(.trow-head):hover .tr-n .num{display:none}
+.trow:not(.trow-head):hover .tr-n .pl{display:block}
+.trow.active .tr-tt{color:#fa2d48}
+.trow.active .tr-n .num{color:#fa2d48}
+@media(max-width:640px){.trow{grid-template-columns:30px minmax(0,1fr) 78px;gap:8px;padding:7px 8px}.trow .tr-a{display:none}.tr-sub{display:block}.tr-d{font-size:.72rem}}
+.ar-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:1.1rem;padding:.5rem .25rem 1.5rem}
+.ar-card{text-align:center;cursor:pointer}
+.ar-card:hover .ar-pic{transform:scale(1.05)}
+.ar-pic{position:relative;border-radius:50%;overflow:hidden;margin:0 auto;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#fa2d48,#a78bfa);font-weight:800;color:#fff;transition:transform .2s;box-shadow:0 6px 22px rgba(0,0,0,.4)}
+.ar-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ar-name{margin-top:.5rem;font-weight:600;font-size:.9rem}
+.ar-cnt{font-size:.78rem;color:var(--muted)}
+.ar-hero{display:flex;gap:1.2rem;align-items:center;padding:.5rem .5rem 1.2rem;flex-wrap:wrap}
+.ar-h1{font-size:2rem;font-weight:800;font-family:'Sora',sans-serif}
+.ar-btn{border:0;border-radius:100px;padding:.5rem 1.1rem;background:#fa2d48;color:#fff;font-weight:600;cursor:pointer}
+.ar-btn.alt{background:rgba(255,255,255,.14)}

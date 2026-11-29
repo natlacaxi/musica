@@ -1,0 +1,45 @@
+            /* ── PLAYLISTS ── */
+            .playlist-sheet {
+                width: 100vw!important;
+                max-width: 100vw!important;
+                height: 100vh!important;
+                max-height: 100vh!important;
+                border-radius: 0!important;
+                border: none!important;
+            }
+            .pl-card { position: relative; }
+            .pl-del-btn { width: 30px!important; height: 30px!important; margin-left: .4rem; }
+            .at-item.pl-selected { background: rgba(124,58,237,.28); border: 1px solid rgba(124,58,237,.6); }
+
+            .pl-card {
+                border-radius: 18px;
+                padding: 1rem 1.2rem;
+                cursor: pointer;
+                transition: all 0.22s;
+                background: rgba(255,255,255,0.07);
+                border: 1px solid rgba(255,255,255,0.14);
+                display: flex;
+                align-items: center;
+                gap: 0.9rem;
+                margin-bottom: 0.45rem;
+                backdrop-filter: blur(20px);
+            }
+
+            .pl-card:hover {
+                background: rgba(255,255,255,0.12);
+                transform: translateX(5px);
+            }
+
+            .pl-card-art {
+                font-size: 2.2rem;
+                flex-shrink: 0;
+                width: 52px;
+                height: 52px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border-radius: 14px;
+                background: rgba(255,255,255,0.08);
+                border: 1px solid rgba(255,255,255,0.14);
+            }
+

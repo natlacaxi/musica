@@ -1,0 +1,54 @@
+            .np-cbtn:hover {
+                color: var(--text);
+                transform: scale(1.1);
+            }
+
+            .np-cbtn.on {
+                color: var(--c1);
+            }
+
+            .np-cbtn svg {
+                width: 21px;
+                height: 21px;
+            }
+
+            .np-pbtn {
+                width: 62px;
+                height: 62px;
+                border-radius: 50%;
+                background: linear-gradient(135deg,var(--c1),var(--c2));
+                border: none;
+                cursor: pointer;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                box-shadow: 0 6px 30px rgba(167,139,250,0.6),inset 0 1.5px 0 rgba(255,255,255,0.28);
+                transition: all 0.2s;
+            }
+
+            .np-pbtn:hover {
+                transform: scale(1.06);
+            }
+
+            .np-pbtn svg {
+                width: 25px;
+                height: 25px;
+                color: #fff;
+            }
+
+            .np-lyrics {
+                position: relative;
+                width: 100%;
+                flex: 1;
+                min-height: 130px;
+                margin-bottom: 1.2rem;
+                background: transparent;
+                border: none;
+                box-shadow: none;
+                overflow-y: auto;
+                overflow-x: hidden;
+                -webkit-overflow-scrolling: touch;
+                -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 28px, #000 calc(100% - 28px), transparent 100%);
+                mask-image: linear-gradient(to bottom, transparent 0, #000 28px, #000 calc(100% - 28px), transparent 100%);
+            }
+

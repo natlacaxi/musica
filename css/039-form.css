@@ -1,0 +1,42 @@
+            .close-btn:hover {
+                background: rgba(255,255,255,0.18);
+                color: var(--text);
+            }
+
+            /* Form */
+            .form-group {
+                margin-bottom: 0.9rem;
+            }
+
+            .form-label {
+                font-size: 0.72rem;
+                font-weight: 600;
+                color: var(--muted);
+                letter-spacing: 0.06em;
+                text-transform: uppercase;
+                display: block;
+                margin-bottom: 0.35rem;
+            }
+
+            .form-input {
+                width: 100%;
+                padding: 0.65rem 0.9rem;
+                border-radius: 12px;
+                background: rgba(255,255,255,0.07);
+                border: 1px solid rgba(255,255,255,0.12);
+                color: var(--text);
+                font-size: 0.85rem;
+                font-family: 'DM Sans',sans-serif;
+                outline: none;
+                transition: border 0.2s;
+            }
+
+            .form-input:focus {
+                border-color: rgba(167,139,250,0.55);
+                background: rgba(167,139,250,0.07);
+            }
+
+            .form-input::placeholder {
+                color: var(--muted);
+            }
+

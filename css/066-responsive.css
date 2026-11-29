@@ -1,0 +1,68 @@
+            @keyframes strobeAnim {
+                0%,90% {
+                    background: transparent;
+                }
+
+                91%,99% {
+                    background: rgba(255,255,255,0.04);
+                }
+            }
+
+            /* ══ RESPONSIVE ══ */
+            @media(min-width: 1200px) {
+                :root {
+                    --sb-width:295px;
+                }
+
+                .tracks-grid {
+                    grid-template-columns: repeat(auto-fill,minmax(165px,1fr));
+                }
+
+                .art-box,.art-stage {
+                    width: 175px;
+                    height: 175px;
+                }
+            }
+
+            @media(max-width: 1199px) and (min-width:769px) {
+                :root {
+                    --sb-width:215px;
+                }
+
+                .main {
+                    padding: 1rem 1.1rem;
+                }
+
+                .tracks-grid {
+                    grid-template-columns: repeat(auto-fill,minmax(132px,1fr));
+                }
+
+                .hero {
+                    padding: 1.2rem;
+                    gap: 1.1rem;
+                }
+
+                .art-box,.art-stage {
+                    width: 138px;
+                    height: 138px;
+                }
+
+                .art-box {
+                    font-size: 3.3rem;
+                }
+
+                .hero-title {
+                    font-size: 1.28rem;
+                }
+
+                .nav-btn {
+                    padding: 3px 6px;
+                    font-size: 0.52rem;
+                }
+
+                .nav-btn svg {
+                    width: 16px;
+                    height: 16px;
+                }
+            }
+

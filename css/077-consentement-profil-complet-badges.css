@@ -1,0 +1,40 @@
+.ple-card{width:100%;max-width:360px;padding:1.3rem;border-radius:24px;background:linear-gradient(180deg,#1a1a24,#0c0c12);border:1px solid var(--glass-b);box-shadow:0 30px 80px rgba(0,0,0,.8);color:#fff}
+.ple-card h3{margin-bottom:.8rem;font-family:'Sora',sans-serif}
+.ple-card input{width:100%;padding:.7rem .9rem;border-radius:14px;border:1px solid var(--glass-b);background:rgba(255,255,255,.06);color:#fff;font:inherit;margin-bottom:.7rem}
+.ple-row{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.7rem}
+.ple-e,.ple-c{width:40px;height:40px;border-radius:calc(12px*var(--rad));border:2px solid transparent;background:rgba(255,255,255,.08);font-size:1.2rem;cursor:pointer}
+.ple-c:first-child{background:rgba(255,255,255,.14)}
+.ple-e.on,.ple-c.on{border-color:#fff}
+.ple-act{display:flex;gap:.6rem;justify-content:flex-end}
+.ple-b{padding:.65rem 1.1rem;border:0;border-radius:calc(12px*var(--rad));background:rgba(255,255,255,.1);color:#fff;font-weight:700;cursor:pointer}
+.ple-b.ok{background:linear-gradient(135deg,var(--c1),var(--c2))}
+#plEditBtn{margin-left:auto}
+
+/* ═════ Consentement, profil complet, badges ═════ */
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.no-consent .app,.no-consent #acct,.no-consent #profPage{display:none!important}
+#talcoConsent{position:fixed;inset:0;z-index:2147483600;display:flex;align-items:center;justify-content:center;padding:1rem;background:radial-gradient(800px 500px at 20% 0%,rgba(139,123,255,.25),transparent 60%),#050507;overflow:auto;color:#f5f5f7;font-family:'Inter',system-ui,sans-serif}
+.tc-card{width:100%;max-width:560px;max-height:94dvh;display:flex;flex-direction:column;padding:1.6rem;border-radius:28px;background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.12);box-shadow:0 40px 100px rgba(0,0,0,.8);backdrop-filter:blur(30px)}
+.tc-logo{font-size:2.2rem}.tc-card h2{font-family:'Sora',system-ui,sans-serif;font-size:1.5rem;margin:.3rem 0 .5rem}
+.tc-lead{color:rgba(245,245,247,.75);font-size:.92rem;line-height:1.5;margin-bottom:.8rem}
+.tc-terms{overflow:auto;flex:1;min-height:120px;padding:.8rem 1rem;border-radius:16px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.08);font-size:.82rem;line-height:1.55;color:rgba(245,245,247,.8)}
+.tc-terms h4{margin:.7rem 0 .2rem;color:#fff;font-size:.86rem}.tc-terms p{margin:0 0 .3rem}
+.tc-chk{display:flex;gap:.6rem;align-items:flex-start;margin:.9rem 0 .4rem;font-size:.86rem;line-height:1.45;cursor:pointer}
+.tc-chk input{width:20px;height:20px;margin-top:2px;accent-color:#8b7bff;flex:none}
+.tc-msg{min-height:1.2em;color:#fb7185;font-size:.82rem}
+.tc-act{display:flex;gap:.6rem;justify-content:flex-end;flex-wrap:wrap;margin-top:.6rem}
+.tc-b{padding:.8rem 1.2rem;border:0;border-radius:14px;background:rgba(255,255,255,.1);color:#fff;font:700 .9rem inherit;font-family:inherit;cursor:pointer}
+.tc-b.ok{background:linear-gradient(135deg,#8b7bff,#ff4fa3)}.tc-b:disabled{opacity:.35;cursor:not-allowed}
+.who-av{display:inline-flex;width:24px;height:24px;border-radius:50%;align-items:center;justify-content:center;background:rgba(255,255,255,.12) center/cover;font-size:.9rem;vertical-align:middle}
+.who-chip{position:relative}
+.who-chip[data-n]::after{content:attr(data-n);position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;border-radius:9px;background:#ff3d6e;color:#fff;font-size:.68rem;display:flex;align-items:center;justify-content:center;padding:0 4px}
+#acct .ac-help{font-size:.8rem}
+#acct .ac-btn.danger,#profPage .ac-btn.danger{background:rgba(255,61,110,.18);border:1px solid rgba(255,61,110,.5)}
+
+/* ═════ Fond d'écran par défaut (portrait / paysage) ═════ */
+:root{--wall-p:linear-gradient(rgba(5,5,8,.3),rgba(5,5,8,.66)),url("https://raw.githubusercontent.com/natlacaxi/itnb-screen/main/file_00000000a65881f999e07af4977a3071.png") center/cover no-repeat;--wall-l:linear-gradient(rgba(5,5,8,.3),rgba(5,5,8,.66)),url("https://raw.githubusercontent.com/natlacaxi/itnb-screen/main/file_000000007bec820abe68fbdfca0b00ee.png") center/cover no-repeat;--wall:var(--wall-p)}
+@media (orientation:landscape){:root{--wall:var(--wall-l)}}
+html{background:#050507!important}
+body{background:transparent!important}
+html::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(900px 600px at 12% -10%,rgba(139,123,255,.2),transparent 60%),#050507}
+html:not(.no-consent)::before{background:var(--wall)}

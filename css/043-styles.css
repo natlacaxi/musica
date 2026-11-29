@@ -1,0 +1,41 @@
+            .np-body::-webkit-scrollbar-thumb {
+                background: rgba(255,255,255,0.1);
+            }
+
+            .np-art-wrap {
+                position: relative;
+                margin: 1rem 0 1.2rem;
+                transform-origin: center top;
+            }
+
+            .np-art {
+                width: 215px;
+                height: 215px;
+                border-radius: 28px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 5rem;
+                box-shadow: 0 32px 84px rgba(0,0,0,0.7),0 0 0 1px rgba(255,255,255,0.12),inset 0 2px 0 rgba(255,255,255,0.2);
+                position: relative;
+                overflow: hidden;
+                cursor: pointer;
+            }
+
+            .np-art.spin {
+                animation: artSpin 24s linear infinite;
+            }
+
+            .np-art.paused {
+                animation-play-state: paused;
+            }
+
+            .np-art::after {
+                content: '';
+                position: absolute;
+                inset: 0;
+                background: linear-gradient(135deg,rgba(255,255,255,0.22) 0%,transparent 50%,rgba(255,255,255,0.07) 100%);
+                border-radius: 28px;
+                pointer-events: none;
+            }
+

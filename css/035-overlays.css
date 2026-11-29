@@ -1,0 +1,48 @@
+            /* ── OVERLAYS ── */
+            .overlay {
+                position: fixed;
+                inset: 0;
+                z-index: 100;
+                background: rgba(0,0,0,0.6);
+                backdrop-filter: blur(6px);
+                display: none;
+                align-items: flex-end;
+                justify-content: center;
+                animation: fadeIn 0.2s ease;
+            }
+
+            .overlay.center {
+                align-items: center;
+            }
+
+            .overlay.active {
+                display: flex;
+            }
+
+            @keyframes fadeIn {
+                from {
+                    opacity: 0;
+                }
+
+                to {
+                    opacity: 1;
+                }
+            }
+
+            .sheet {
+                width: 100%;
+                max-width: 640px;
+                border-radius: 28px 28px 0 0;
+                background: linear-gradient(180deg,rgba(22,10,44,0.95) 0%,rgba(12,6,26,0.98) 100%);
+                border: 1px solid rgba(255,255,255,0.18);
+                border-bottom: none;
+                backdrop-filter: blur(70px) saturate(220%);
+                -webkit-backdrop-filter: blur(70px) saturate(220%);
+                box-shadow: 0 -16px 64px rgba(0,0,0,0.75),inset 0 2px 0 rgba(255,255,255,0.18);
+                padding: 1.4rem;
+                max-height: 88vh;
+                overflow-y: auto;
+                animation: sheetUp 0.32s cubic-bezier(.34,1.56,.64,1);
+                touch-action: pan-y;
+            }
+

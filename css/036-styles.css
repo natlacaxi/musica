@@ -1,0 +1,45 @@
+            .sheet::-webkit-scrollbar {
+                width: 3px;
+            }
+
+            .sheet::-webkit-scrollbar-thumb {
+                background: rgba(255,255,255,0.1);
+                border-radius: 2px;
+            }
+
+            @keyframes sheetUp {
+                from {
+                    transform: translateY(100%);
+                }
+
+                to {
+                    transform: translateY(0);
+                }
+            }
+
+            .modal {
+                width: calc(100% - 2rem);
+                max-width: 500px;
+                border-radius: 28px;
+                background: linear-gradient(145deg,rgba(24,12,46,0.97) 0%,rgba(14,7,28,0.99) 100%);
+                border: 1px solid rgba(255,255,255,0.18);
+                backdrop-filter: blur(70px) saturate(220%);
+                -webkit-backdrop-filter: blur(70px) saturate(220%);
+                box-shadow: 0 32px 96px rgba(0,0,0,0.75),inset 0 2px 0 rgba(255,255,255,0.2);
+                padding: 1.6rem;
+                animation: modalPop 0.3s cubic-bezier(.34,1.56,.64,1);
+                position: relative;
+            }
+
+            @keyframes modalPop {
+                from {
+                    opacity: 0;
+                    transform: scale(0.92);
+                }
+
+                to {
+                    opacity: 1;
+                    transform: scale(1);
+                }
+            }
+

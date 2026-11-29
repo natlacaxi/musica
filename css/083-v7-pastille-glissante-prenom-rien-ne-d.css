@@ -1,0 +1,40 @@
+.tcx-act{display:flex;gap:.6rem;justify-content:flex-end;flex-wrap:wrap}
+.tcx-b{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 1.3rem;border-radius:16px;border:1px solid rgba(255,255,255,.16);background:linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,.05));color:#fff;font:700 .92rem inherit;font-family:inherit;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+.tcx-b.ok{background:linear-gradient(135deg,#8b7bff,#ff4fa3);border-color:transparent;box-shadow:0 14px 32px -12px #8b7bff,inset 0 1px 0 rgba(255,255,255,.35)}
+.tcx-b:disabled{opacity:.4;cursor:not-allowed}
+@media(max-width:480px){.tcx-act .tcx-b{flex:1}}
+
+#tabbar button{font-size:9.5px;letter-spacing:-.01em;padding:0}
+#overlayPlaylists .sheet>.sheet-header:first-of-type .sheet-title{display:none}
+#overlayPlaylists .sheet>.sheet-header:first-of-type{justify-content:flex-end;margin-bottom:0}
+.pl2-grid.art{grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:1.2rem .6rem}
+.pl2-grid.art .pl2-card{align-items:center;text-align:center}
+.pl2-grid.art .pl2-cov{max-width:104px}
+.pl2-grid.art .pl2-cov.round{font-size:1.9rem}
+
+/* ═════ v7 : pastille glissante, « + », prénom, RIEN NE DÉBORDE ═════ */
+html,body{max-width:100%;overflow-x:hidden}
+*,*::before,*::after{box-sizing:border-box}
+img,svg,video,canvas{max-width:100%}
+.main,.overlay .sheet,#profPage,.pf-wrap,.tcx-wrap,.tz-card,.sheet>*{max-width:100%}
+.overlay .sheet{overflow-x:hidden;width:100%}
+.at-info,.mp-info,.tr-t,.tr-a,.pf-row>span,.tz-row>span,.st-acc>span,.pf-sw>span{min-width:0}
+.at-title,.at-artist,.tr-tt,.tr-a,.mp-title,.mp-artist,.pl2-card b,.pf-row b,.st-acc b,.st-acc small,.tz-row b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+input,textarea,select,button{max-width:100%}
+.pl2-hero{flex-wrap:wrap}.pl2-cov.big{width:min(140px,38vw)}
+.pl2-acts .tz-b{flex:1 1 auto}
+.pf-tiles{grid-template-columns:repeat(auto-fill,minmax(68px,1fr))!important}.pf-tiles.wide{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))!important}
+.pf-ems{grid-template-columns:repeat(auto-fill,minmax(40px,1fr))!important}
+.pf-pair{flex-wrap:wrap}.pf-pick{min-width:130px}
+.logo-wrap{min-width:0;flex:1 1 auto}.logo-text{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#tabbar,.mini-player{max-width:min(760px,calc(100vw - 24px))}
+#tabbar button{font-size:clamp(8px,2.55vw,10px)}
+#tabbar{touch-action:none;user-select:none;-webkit-user-select:none}
+.tb-pill{position:absolute;left:0;top:5px;bottom:5px;width:0;border-radius:calc(26px*var(--rad));background:rgba(255,255,255,calc(.2*var(--ga)));box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 8px 20px -8px rgba(0,0,0,.6);pointer-events:none;transition:transform .38s cubic-bezier(.3,1.35,.5,1),width .3s}
+#tabbar button{position:relative;z-index:1}
+#tabbar button.on,#tabbar button.on:hover{background:none!important;box-shadow:none!important}
+#tabbar button.hov{color:#fff}
+#tabbar.dragging{box-shadow:0 24px 60px -12px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.2),inset 0 1px 0 rgba(255,255,255,.35)}
+/* barre de progression du mini-lecteur : grande zone tactile + poignée qui suit le doigt */
+.mini-player .mp-prog-wrap{height:14px!important;bottom:0!important;display:flex;align-items:center;left:20px!important;right:20px!important;pointer-events:none}
+.mini-player .mp-prog{height:4px!important;touch-action:none;position:relative;overflow:visible;pointer-events:auto;flex:1}

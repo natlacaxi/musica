@@ -1,0 +1,87 @@
+            /* ── FIX MOBILE : plus de débordement horizontal ──
+               Causes : colonne de grille "1fr" (= minmax(auto,1fr)) qui s'élargit
+               au contenu, mini-lecteur trop large (info 105px + volume + temps),
+               et hauteur en dvh calculée hors de l'iframe. */
+            @media(max-width: 768px) {
+                html,body {
+                    width: 100%;
+                    max-width: 100%;
+                    overflow: hidden;
+                    overscroll-behavior: none;
+                    -webkit-text-size-adjust: 100%;
+                }
+
+                .app {
+                    grid-template-columns: minmax(0,1fr)!important;
+                    height: 100%!important;
+                    width: 100%;
+                    max-width: 100%;
+                }
+
+                .topbar,.main,.mini-player,.nav-bar,.hero,.hero-info {
+                    min-width: 0;
+                    max-width: 100%;
+                }
+
+                .topbar {
+                    overflow: visible;
+                }
+
+                .hero-info {
+                    width: 100%;
+                }
+
+                .tracks-grid {
+                    grid-template-columns: repeat(2,minmax(0,1fr))!important;
+                }
+
+                .tcard {
+                    min-width: 0;
+                }
+
+                /* Mini-lecteur façon Spotify : pochette | titre (flexible) | ⏮ ⏯ ⏭ */
+                .mini-player {
+                    gap: 0.6rem;
+                    padding: 0 0.7rem;
+                    overflow: hidden;
+                }
+
+                .mp-art {
+                    width: 42px;
+                    height: 42px;
+                    border-radius: 10px;
+                }
+
+                .mp-info {
+                    flex: 1 1 0!important;
+                    min-width: 0!important;
+                }
+
+                .mp-center {
+                    flex: 0 0 auto;
+                    min-width: 0;
+                }
+
+                .mp-prog-time {
+                    display: none;
+                }
+
+                .mp-prog {
+                    min-width: 0;
+                }
+
+                .mp-right {
+                    display: none!important;
+                }
+
+                .nav-pill {
+                    min-width: 0;
+                    overflow: hidden;
+                }
+
+                .nav-btn {
+                    min-width: 0;
+                    flex: 1 1 0;
+                }
+            }
+

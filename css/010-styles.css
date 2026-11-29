@@ -1,0 +1,42 @@
+            .sb-info {
+                flex: 1;
+                min-width: 0;
+            }
+
+            .sb-title {
+                font-size: 0.77rem;
+                font-weight: 500;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+
+            .sb-artist {
+                font-size: 0.69rem;
+                color: var(--muted);
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+
+            .playing-dot {
+                width: 5px;
+                height: 5px;
+                border-radius: 50%;
+                background: var(--c1);
+                flex-shrink: 0;
+                animation: pdot 1.4s ease-in-out infinite;
+            }
+
+            @keyframes pdot {
+                0%,100% {
+                    opacity: 1;
+                    transform: scale(1);
+                }
+
+                50% {
+                    opacity: 0.4;
+                    transform: scale(0.6);
+                }
+            }
+

@@ -1,0 +1,40 @@
+            .sr-artist {
+                font-size: 0.76rem;
+                color: var(--muted);
+                margin-top: 1px;
+            }
+
+            /* ── RECHERCHE MODERNE ── */
+            .sr-top { display: flex; align-items: center; gap: 0.6rem; }
+            .sr-field {
+                flex: 1; min-width: 0; display: flex; align-items: center; gap: 0.6rem;
+                padding: 0.7rem 0.95rem; border-radius: 18px;
+                background: rgba(0,0,0,0.28); border: 1px solid rgba(255,255,255,0.14);
+                transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+            }
+            .sr-field:focus-within {
+                border-color: rgba(167,139,250,0.75);
+                background: rgba(0,0,0,0.38);
+                box-shadow: 0 0 0 4px rgba(167,139,250,0.18);
+            }
+            .sr-field .sr-ico { color: var(--muted); flex-shrink: 0; }
+            .sr-field:focus-within .sr-ico { color: var(--c1); }
+            .sr-field input { flex: 1; min-width: 0; font-size: 1.05rem; }
+            .sr-clear {
+                display: none; width: 24px; height: 24px; border-radius: 50%; border: none; flex-shrink: 0;
+                background: rgba(255,255,255,0.16); color: var(--text); font-size: 0.68rem; cursor: pointer;
+                align-items: center; justify-content: center;
+            }
+            .sr-field.has-text .sr-clear { display: flex; }
+            .sr-scopes { display: flex; gap: 0.4rem; margin-top: 0.7rem; }
+            .sr-scope {
+                padding: 0.32rem 0.8rem; border-radius: 999px; font-size: 0.74rem; font-weight: 600; cursor: pointer;
+                background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12);
+                color: var(--muted); font-family: inherit; transition: all 0.18s;
+            }
+            .sr-scope.active { background: linear-gradient(135deg,rgba(167,139,250,0.45),rgba(244,114,182,0.38)); color: #fff; border-color: rgba(255,255,255,0.3); }
+            .search-results { max-height: min(52vh, 430px); }
+            .sr-section { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0.9rem 0.3rem 0.45rem; }
+            .sr-section:first-child { margin-top: 0.2rem; }
+            .sr-meta { font-size: 0.72rem; color: var(--muted); padding: 0 0.4rem 0.45rem; display: flex; justify-content: space-between; gap: 0.5rem; }
+            .sr-chip-row { display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 0 0.2rem; }

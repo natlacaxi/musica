@@ -1,0 +1,42 @@
+            .tcard-artist {
+                font-size: 0.7rem;
+                color: var(--muted);
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+
+            .eq-bars {
+                display: flex;
+                align-items: flex-end;
+                gap: 2px;
+                margin-top: 0.4rem;
+                height: 12px;
+            }
+
+            .eq-bar {
+                width: 3px;
+                border-radius: 2px;
+                opacity: 0.7;
+            }
+
+            .tcard.active .eq-bar {
+                animation: eqDance 0.7s ease-in-out infinite;
+            }
+
+            .eq-bar:nth-child(1) {
+                animation-delay: 0s;
+            }
+
+            .eq-bar:nth-child(2) {
+                animation-delay: .1s;
+            }
+
+            .eq-bar:nth-child(3) {
+                animation-delay: .2s;
+            }
+
+            .eq-bar:nth-child(4) {
+                animation-delay: .3s;
+            }
+

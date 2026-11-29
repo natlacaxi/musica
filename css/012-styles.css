@@ -1,0 +1,41 @@
+            .hero-bg-glow {
+                position: absolute;
+                inset: 0;
+                opacity: 0.14;
+                transition: background 1s;
+                pointer-events: none;
+                border-radius: 28px;
+            }
+
+            .art-stage {
+                position: relative;
+                flex-shrink: 0;
+                width: 160px;
+                height: 160px;
+            }
+
+            .art-rings {
+                position: absolute;
+                inset: -18px;
+                pointer-events: none;
+            }
+
+            .art-ring {
+                position: absolute;
+                border-radius: 50%;
+                border: 1px solid rgba(255,255,255,0.08);
+                animation: ringRotate 12s linear infinite;
+            }
+
+            .art-ring:nth-child(1) {
+                inset: 0;
+                animation-duration: 12s;
+            }
+
+            .art-ring:nth-child(2) {
+                inset: -10px;
+                animation-duration: 18s;
+                animation-direction: reverse;
+                opacity: 0.5;
+            }
+

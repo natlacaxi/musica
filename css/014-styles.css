@@ -1,0 +1,42 @@
+            .cosmic-marquee-track {
+                display: inline-flex;
+                white-space: nowrap;
+                width: max-content;
+            }
+            .cosmic-marquee.is-overflowing .cosmic-marquee-track {
+                animation: cosmicMarqueeScroll var(--cm-dur,14s) linear infinite;
+                animation-delay: 1.4s;
+            }
+            .cosmic-marquee-seg {
+                padding-right: 2.6rem;
+            }
+            @media(prefers-reduced-motion: reduce) {
+                .cosmic-marquee.is-overflowing .cosmic-marquee-track {
+                    animation: none;
+                }
+            }
+            @keyframes cosmicMarqueeScroll {
+                0%,4% { transform: translateX(0); }
+                96%,100% { transform: translateX(-50%); }
+            }
+
+            .art-box {
+                width: 160px;
+                height: 160px;
+                border-radius: 24px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 3.6rem;
+                box-shadow: 0 24px 64px rgba(0,0,0,0.6),0 0 0 1px rgba(255,255,255,0.14),inset 0 2px 0 rgba(255,255,255,0.2);
+                position: relative;
+                z-index: 1;
+                overflow: hidden;
+                transition: transform 0.3s,box-shadow 0.3s;
+                cursor: pointer;
+            }
+
+            .art-box.spin {
+                animation: artSpin 24s linear infinite;
+            }
+

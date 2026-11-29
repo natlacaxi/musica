@@ -1,0 +1,45 @@
+            .np-prog-thumb {
+                width: 15px;
+                height: 15px;
+                border-radius: 50%;
+                background: #fff;
+                position: absolute;
+                right: -7px;
+                top: -5px;
+                box-shadow: 0 0 12px rgba(167,139,250,0.9);
+                transition: transform 0.2s;
+            }
+
+            .np-prog-track:hover .np-prog-thumb {
+                transform: scale(1.3);
+            }
+
+            .np-times {
+                display: flex;
+                justify-content: space-between;
+                margin-top: 0.35rem;
+                font-size: 0.71rem;
+                color: var(--muted);
+            }
+
+            .np-ctrl {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 1.4rem;
+                margin-bottom: 1.2rem;
+            }
+
+            .np-cbtn {
+                background: none;
+                border: none;
+                cursor: pointer;
+                color: var(--muted);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 7px;
+                border-radius: 50%;
+                transition: all 0.2s;
+            }
+

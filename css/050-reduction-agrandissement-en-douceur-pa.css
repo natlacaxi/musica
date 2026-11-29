@@ -1,0 +1,41 @@
+            .np-lyrics-hint {
+                opacity: 0.5;
+                font-style: italic;
+                font-weight: 400!important;
+            }
+
+            .np-lyrics::-webkit-scrollbar { width: 5px; }
+            .np-lyrics::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.18); border-radius: 10px; }
+
+            .np-lyrics-navback,
+            .np-lyrics-navbottom {
+                display: none;
+                align-self: center;
+                flex: 0 0 auto;
+                gap: 0.35rem;
+                min-width: 44px;
+                height: 28px;
+                padding: 0 0.8rem;
+                border-radius: 100px;
+                border: 1px solid rgba(255,255,255,0.12);
+                background: rgba(255,255,255,0.05);
+                color: var(--muted);
+                font-family: inherit;
+                font-size: 0.66rem;
+                letter-spacing: 0.04em;
+                align-items: center;
+                justify-content: center;
+                cursor: pointer;
+                opacity: 0.55;
+                -webkit-tap-highlight-color: transparent;
+                transition: opacity 0.2s, background 0.2s;
+            }
+            .np-lyrics-navback { margin-bottom: 0.4rem; }
+            .np-lyrics-navbottom { margin-top: 0.2rem; margin-bottom: calc(0.5rem + env(safe-area-inset-bottom, 0px)); }
+            .np-lyrics-navback:hover, .np-lyrics-navbottom:hover,
+            .np-lyrics-navback:active, .np-lyrics-navbottom:active { opacity: 1; background: rgba(255,255,255,0.14); color: var(--text); }
+
+            /* Réduction / agrandissement en douceur (pas de saut de mise en page) */
+            .np-art-wrap, .np-meta, .np-ctrl {
+                transition: max-height 0.42s cubic-bezier(.4,0,.2,1), opacity 0.3s ease, margin 0.42s cubic-bezier(.4,0,.2,1), transform 0.42s cubic-bezier(.4,0,.2,1);
+            }

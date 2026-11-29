@@ -1,0 +1,48 @@
+            .nav-btn svg {
+                width: 18px;
+                height: 18px;
+                transition: transform 0.22s;
+            }
+
+            .nav-btn:hover {
+                color: var(--text);
+            }
+
+            .nav-btn:hover svg {
+                transform: scale(1.12);
+            }
+
+            .nav-btn.active {
+                color: #fff;
+            }
+
+            .nav-btn.active svg {
+                filter: drop-shadow(0 0 6px rgba(167,139,250,0.8));
+            }
+
+            .nav-btn.active::before {
+                content: '';
+                position: absolute;
+                inset: -2px 0;
+                border-radius: 50px;
+                background: linear-gradient(135deg,rgba(167,139,250,0.22),rgba(244,114,182,0.15));
+                border: 1px solid rgba(167,139,250,0.25);
+            }
+
+            .nav-btn.disco-btn.on {
+                color: #fff;
+                animation: discoNav 0.5s ease-in-out infinite alternate;
+            }
+
+            @keyframes discoNav {
+                from {
+                    color: #f472b6;
+                    filter: drop-shadow(0 0 8px #f472b6);
+                }
+
+                to {
+                    color: #38bdf8;
+                    filter: drop-shadow(0 0 8px #38bdf8);
+                }
+            }
+

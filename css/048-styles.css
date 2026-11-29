@@ -1,0 +1,42 @@
+            .np-lyrics-inner {
+                padding: 1.3rem 1.4rem 1.5rem;
+                text-align: center;
+            }
+
+            .np-lyrics-header {
+                font-family: 'Syne',sans-serif;
+                font-size: 1.2rem;
+                font-weight: 800;
+                letter-spacing: -0.01em;
+                color: var(--text);
+                text-align: left;
+                margin-bottom: 0.3rem;
+            }
+
+            .np-lyrics-subtitle {
+                font-size: 0.78rem;
+                color: var(--muted);
+                text-align: left;
+                margin-bottom: 0.9rem;
+            }
+
+            .np-lyrics-text {
+                font-family: 'DM Sans',sans-serif;
+                font-size: 0.98rem;
+                line-height: 1.75;
+                font-weight: 500;
+                color: rgba(255,255,255,0.82);
+                text-align: left;
+            }
+
+            .np-lyrics-more {
+                color: var(--text);
+                font-weight: 800;
+                cursor: pointer;
+                white-space: nowrap;
+            }
+
+            .np-lyrics-more:hover {
+                color: var(--c1);
+            }
+

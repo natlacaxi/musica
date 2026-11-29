@@ -1,0 +1,41 @@
+            .toggle input:checked + .toggle-slider::before {
+                transform: translateX(18px);
+            }
+
+            .settings-select {
+                background: rgba(255,255,255,0.07);
+                border: 1px solid rgba(255,255,255,0.12);
+                color: var(--text);
+                border-radius: 8px;
+                padding: 0.22rem 0.45rem;
+                font-size: 0.78rem;
+                font-family: 'DM Sans',sans-serif;
+                outline: none;
+                cursor: pointer;
+            }
+
+            /* ── TOAST ── */
+            .toast {
+                position: fixed;
+                bottom: 155px;
+                left: 50%;
+                transform: translateX(-50%);
+                background: rgba(22,12,44,0.92);
+                border: 1px solid rgba(255,255,255,0.18);
+                border-radius: 12px;
+                padding: 0.55rem 1.1rem;
+                font-size: 0.82rem;
+                color: var(--text);
+                backdrop-filter: blur(35px) saturate(210%);
+                box-shadow: 0 8px 34px rgba(0,0,0,0.55),inset 0 1px 0 rgba(255,255,255,0.14);
+                z-index: 300;
+                pointer-events: none;
+                opacity: 0;
+                transition: opacity 0.3s;
+                white-space: nowrap;
+            }
+
+            .toast.show {
+                opacity: 1;
+            }
+

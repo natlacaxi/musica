@@ -1,0 +1,45 @@
+            .logo-spin-overlay {
+                position: absolute;
+                inset: 0;
+                border-radius: 10px;
+                background: conic-gradient(#a78bfa,#f472b6,#38bdf8,#34d399,#fb923c,#a78bfa);
+                mix-blend-mode: color;
+                animation: logoColorCycle 8s linear infinite;
+                opacity: 0.85;
+            }
+
+            @keyframes logoColorCycle {
+                from {
+                    filter: hue-rotate(0deg);
+                }
+
+                to {
+                    filter: hue-rotate(360deg);
+                }
+            }
+
+            .logo-text {
+                font-family: 'Syne',sans-serif;
+                font-weight: 800;
+                font-size: 1rem;
+                letter-spacing: -0.02em;
+            }
+
+            .logo-text .brand {
+                background: linear-gradient(135deg,var(--c1),var(--c2),var(--c3));
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                background-size: 200%;
+                animation: gradShift 4s ease-in-out infinite alternate;
+            }
+
+            @keyframes gradShift {
+                0% {
+                    background-position: 0%;
+                }
+
+                100% {
+                    background-position: 100%;
+                }
+            }
+

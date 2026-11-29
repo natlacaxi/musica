@@ -1,0 +1,50 @@
+            .np-art-wrap { max-height: 300px; }
+            .np-meta { max-height: 130px; }
+            .np-ctrl { max-height: 110px; }
+            #npBody.lyrics-big .np-art-wrap,
+            #npBody.lyrics-big .np-meta,
+            #npBody.lyrics-big .np-ctrl {
+                max-height: 0 !important;
+                opacity: 0;
+                margin-top: 0 !important;
+                margin-bottom: 0 !important;
+                overflow: hidden;
+                pointer-events: none;
+                transform: scale(0.96);
+            }
+            #npBody.lyrics-big .np-prog-wrap { flex: 0 0 auto; }
+            #npBody.lyrics-big .np-lyrics-navback,
+            #npBody.lyrics-big .np-lyrics-navbottom { display: flex; }
+            #npBody.lyrics-big { overflow: hidden; }
+            .np-lyrics { overscroll-behavior: contain; overflow-anchor: none; cursor: pointer; }
+            #npBody.lyrics-big .np-lyrics { cursor: default; }
+            .np-body { overscroll-behavior: contain; }
+            #npBody.lyrics-big .np-lyrics {
+                flex: 1 1 auto;
+                min-height: 0;
+                -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 20px, #000 calc(100% - 20px), transparent 100%);
+                mask-image: linear-gradient(to bottom, transparent 0, #000 20px, #000 calc(100% - 20px), transparent 100%);
+            }
+            #npBody.lyrics-big { display: flex; flex-direction: column; }
+
+            /* ---------- Adaptation aux écrans à faible hauteur (plein écran mobile) ---------- */
+            @media (max-height: 780px) {
+                .np-art-wrap { margin: 0.5rem 0 0.7rem; }
+                .np-art { width: 150px; height: 150px; font-size: 3.5rem; }
+                .np-meta { margin-bottom: 0.6rem; }
+                .np-prog-wrap { margin-bottom: 0.5rem; }
+                .np-ctrl { margin-bottom: 0.6rem; gap: 1rem; }
+            }
+
+            @media (max-height: 620px) {
+                .np-header { padding: 0.6rem 1.2rem 0; }
+                .np-art-wrap { margin: 0.2rem 0 0.5rem; }
+                .np-art { width: 96px; height: 96px; font-size: 2.2rem; }
+                .np-title { font-size: 1.1rem; }
+                .np-artist { font-size: 0.8rem; }
+                .np-date { display: none; }
+                .np-meta { margin-bottom: 0.4rem; }
+                .np-prog-wrap { margin-bottom: 0.35rem; }
+                .np-ctrl { margin-bottom: 0.4rem; gap: 0.8rem; }
+            }
+
