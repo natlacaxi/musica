@@ -11,6 +11,19 @@
 #talcoToast.show{transform:translateY(0)!important}
 #tabbar button.hov{color:var(--c2)}
 #tabbar.dragging button.on:not(.hov){color:rgba(255,255,255,.62)}
+/* barre du haut : plus fine, logo sans dégradé, compte à l'opposé */
+.app{grid-template-rows:calc(46px + env(safe-area-inset-top)) minmax(0,1fr)!important}
+.logo-spin{width:32px!important;height:32px!important;box-shadow:none!important;animation:none!important;filter:none!important}
+.logo-spin-overlay{display:none!important}
+.logo-wrap{gap:.55rem!important}
+.logo-text .brand{background:none!important;-webkit-text-fill-color:currentColor!important;color:#fff!important;animation:none!important;font-size:1.05rem!important}
+.logo-text .sub{display:none!important}
+.topbar-right{margin-left:auto!important}
+/* Android + Apple : pas de zoom auto des champs sur iPhone, zones sûres à gauche/droite, pas de rebond */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;overscroll-behavior:none}
+@supports (-webkit-touch-callout:none){input,textarea,select{font-size:16px!important}}
+#tabbar{left:max(12px,env(safe-area-inset-left))!important;right:max(12px,env(safe-area-inset-right))!important}
+.mini-player{left:max(12px,env(safe-area-inset-left))!important;right:max(12px,env(safe-area-inset-right))!important}
 /* barres de lecture : la poignée reste dans la barre (marges = demi-poignée) */
 .mini-player .mp-prog-wrap{left:12px!important;right:12px!important}
 .mini-player .mp-prog{margin-inline:11px}

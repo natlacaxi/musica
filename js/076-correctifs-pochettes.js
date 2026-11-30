@@ -9,9 +9,10 @@ async function metaFetch(i) {
         const d = await jsonp('https://api.deezer.com/search?limit=10&q=' + encodeURIComponent('artist:"' + a0 + '" track:"' + name + '"'), 6000);
         const hit = ((d && d.data) || []).filter(x => x.album && normS(x.title).includes(normS(name)) && normS(x.artist && x.artist.name).includes(normS(a0).slice(0, 5)));
         const urls = [...new Set(hit.flatMap(x => [x.album.cover_xl, x.album.cover_big, x.album.cover_medium]).filter(coverOK))].slice(0, 3);
-        for (const u of urls) if (await imgOK(u)) { art = u; break; }
+        for (const u of urls) if (await imgOK(u)) { art = u; window.__metaFast = true; break; }
     } catch (e) {}
     if (!art) {
+        window.__metaFast = false;
         try {
             const r = await fetch('https://itunes.apple.com/search?media=music&entity=song&limit=8&country=fr&term=' + encodeURIComponent(name + ' ' + a0));
             if (!r.ok) return 'limit';
@@ -62,3 +63,6 @@ async function metaFetch(i) {
     build(); apply();
     (mq.addEventListener ? mq.addEventListener('change', apply) : mq.addListener(apply));
 })();
+
+// iPhone : pas de zoom au pincement
+['gesturestart', 'gesturechange', 'gestureend'].forEach(ev => document.addEventListener(ev, e => e.preventDefault(), { passive: false }));

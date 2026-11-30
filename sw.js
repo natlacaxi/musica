@@ -1,5 +1,5 @@
 // Service worker TalcoMusic : installation (PWA), démarrage hors ligne, mise à jour proposée à l'utilisateur.
-const VERSION = 'v18';
+const VERSION = 'v19';
 const CACHE = 'talcomusic-' + VERSION;      // fichiers du site
 const EXT = 'talcomusic-ext-v1';            // SDK Firebase (version figée) + polices Google
 const SHELL = ['./', 'index.html', 'offline.html', 'manifest.webmanifest',
@@ -31,7 +31,8 @@ self.addEventListener('activate', (e) => {
 const isExternalAsset = (u) =>
   (u.hostname === 'www.gstatic.com' && u.pathname.startsWith('/firebasejs/')) ||
   u.hostname === 'fonts.googleapis.com' || u.hostname === 'fonts.gstatic.com' ||
-  (u.hostname === 'raw.githubusercontent.com' && u.pathname.startsWith('/natlacaxi/itnb-screen/'));
+  (u.hostname === 'raw.githubusercontent.com' && u.pathname.startsWith('/natlacaxi/itnb-screen/')) ||
+  /(^|\.)(dzcdn\.net|mzstatic\.com)$/.test(u.hostname);
 
 async function staleWhileRevalidate(req, cacheName) {
   const cache = await caches.open(cacheName);
