@@ -78,7 +78,7 @@
                     new ResizeObserver(() => { clearTimeout(timer); timer = setTimeout(() => build(el), 80); }).observe(el); build(el);
                 }
                 function thumbs() { // 3 tailles de poignées (curseurs)
-                    [['L', 44, 28], ['M', 36, 24], ['S', 28, 18]].forEach(([k, w, h]) => filter('lg-thumb-' + k, w, h, h / 2, { bezel: Math.round(h * .5), thick: 80, n: 1.45, scale: 1, sat: 3, spec: .6, fixedBlur: .15 }));
+                    [['L', 30, 18], ['M', 26, 16], ['S', 22, 14]].forEach(([k, w, h]) => filter('lg-thumb-' + k, w, h, h / 2, { bezel: Math.round(h * .5), thick: 80, n: 1.45, scale: 1, sat: 3, spec: .6, fixedBlur: .15 }));
                 }
                 function refresh() { items.forEach((_, el) => build(el)); thumbs(); }
                 thumbs();

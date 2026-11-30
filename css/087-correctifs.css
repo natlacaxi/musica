@@ -1,0 +1,13 @@
+/* Correctifs : barre de lecture, temps, notification, bague du menu */
+.mini-player{padding-bottom:14px!important;box-sizing:border-box}
+.mini-player .mp-art{width:40px!important;height:40px!important;flex:none}
+.mini-player .mp-prog-wrap{width:auto!important;box-sizing:border-box;gap:.45rem;bottom:3px!important;height:12px!important;left:16px!important;right:16px!important}
+.mini-player .mp-prog-time{display:block!important;flex:none;min-width:2.2em;font-size:.6rem;line-height:1;color:rgba(255,255,255,.75);pointer-events:none}
+.mini-player .mp-prog-time:last-child{text-align:right}
+.prog-row #tCur,.prog-row #tTot{display:block!important;flex:none;min-width:2.6em;font-variant-numeric:tabular-nums}
+.prog-row #tTot{text-align:right}
+.prog-row #progTrack{flex:1;min-width:0}
+#talcoToast{left:12px!important;right:12px!important;margin-inline:auto;width:fit-content;max-width:min(calc(100vw - 24px),440px)!important;bottom:calc(env(safe-area-inset-bottom,0px) + 160px)!important;transform:translateY(24px)!important;flex-wrap:wrap;justify-content:center;z-index:2147483000!important}
+#talcoToast.show{transform:translateY(0)!important}
+#tabbar button.hov{color:var(--c2)}
+#tabbar.dragging button.on:not(.hov){color:rgba(255,255,255,.62)}

@@ -4,7 +4,7 @@
                 metaBusy.add(i);
                 const r = await metaFetch(i); metaBusy.delete(i);
                 if (r !== 'ok') metaQ.unshift(i);
-                setTimeout(metaStep, r === 'limit' ? 60000 : r === 'err' ? 20000 : 2800);
+                setTimeout(metaStep, r === 'limit' ? 60000 : r === 'err' ? 20000 : 900);
             }
             function refreshCoverDom(i) {
                 const t = TRACKS[i]; if (!t || !t.cover) return;

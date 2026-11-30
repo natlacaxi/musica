@@ -11,7 +11,7 @@
                 aud.src = TRACKS[idx].url;
                 aud.load();
                 aud.volume = parseFloat(document.getElementById('volHero').value);
-                aud.play().then( () => {
+                aud.preload = 'auto'; playing = true; try { updateUI(); } catch (e) {} aud.play().then( () => {
                     playing = true;
                     updateUI();
                     cosmicSchedulePreloadNext();

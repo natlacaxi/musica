@@ -5,7 +5,7 @@
             const META_KEY = 'talcoMeta_v1'; let meta = {}; try { meta = JSON.parse(localStorage.getItem(META_KEY) || '{}') || {}; } catch (e) {}
             try { const old = JSON.parse(localStorage.getItem('talcoYears_v1') || '{}'); Object.keys(old).forEach(k => { if (!(k in meta) && old[k]) meta[k] = { y: old[k], c: '' }; }); } catch (e) {}
             const metaKey = t => t.orig + '|' + (t.origArtist === '—' ? '' : t.origArtist);
-            const coverOK = u => /^https:\/\/[a-z0-9.-]+\.mzstatic\.com\//i.test(u || '');
+            const coverOK = u => /^https:\/\/([a-z0-9.-]+\.mzstatic\.com|[a-z0-9.-]*dzcdn\.net)\//i.test(u || '');
             const normS = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '');
             TRACKS.forEach(t => { if (!t.year && !t.date && YEARS[metaKey(t)]) t.year = YEARS[metaKey(t)]; applyMeta(t); });
             let metaQ = [], metaRunning = false;

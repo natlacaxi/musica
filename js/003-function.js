@@ -367,7 +367,7 @@ if (auth) auth.onAuthStateChanged(function (u) {
             });
             window.addEventListener('load', function () {
               navigator.serviceWorker.register('sw.js').then(function (reg) {
-                var ask = function (w) { toast('Nouvelle version disponible', 'Actualiser', function () { w.postMessage({ type: 'SKIP_WAITING' }); }); };
+                var ask = function (w) { toast('Nouvelle version disponible', 'Actualiser', function () { w.postMessage({ type: 'SKIP_WAITING' }); }, 20000); };
                 if (reg.waiting && navigator.serviceWorker.controller) ask(reg.waiting);
                 reg.addEventListener('updatefound', function () {
                   var w = reg.installing; if (!w) return;
