@@ -1,5 +1,5 @@
 // Service worker TalcoMusic : installation (PWA), démarrage hors ligne, mise à jour proposée à l'utilisateur.
-const VERSION = 'v16';
+const VERSION = 'v18';
 const CACHE = 'talcomusic-' + VERSION;      // fichiers du site
 const EXT = 'talcomusic-ext-v1';            // SDK Firebase (version figée) + polices Google
 const SHELL = ['./', 'index.html', 'offline.html', 'manifest.webmanifest',
@@ -12,6 +12,7 @@ self.addEventListener('install', (e) => {
     caches.open(CACHE).then((c) => c.addAll(SHELL)),
     caches.open(EXT).then((c) => Promise.all(WALLS.map((u) => fetch(u, { mode: 'no-cors' }).then((r) => c.put(u, r)).catch(() => {}))))
   ]));
+  self.skipWaiting();
 });
 
 self.addEventListener('message', (e) => {

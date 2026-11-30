@@ -11,3 +11,27 @@
 #talcoToast.show{transform:translateY(0)!important}
 #tabbar button.hov{color:var(--c2)}
 #tabbar.dragging button.on:not(.hov){color:rgba(255,255,255,.62)}
+/* barres de lecture : la poignée reste dans la barre (marges = demi-poignée) */
+.mini-player .mp-prog-wrap{left:12px!important;right:12px!important}
+.mini-player .mp-prog{margin-inline:11px}
+.prog-row #progTrack{margin-inline:14px}
+.np-prog-track{margin-inline:14px}
+/* choix du logo */
+#pLogos .pf-tile{background:var(--tb) center/cover}
+/* logo du haut : tuile arrondie fixe, comme le favicon */
+.logo-spin,.logo-spin img{border-radius:22.5%!important;overflow:hidden}
+/* lecteur façon Apple Music : lecture/pause = simple pictogramme, sans disque */
+.mini-player .mp-pbtn{width:44px!important;height:44px!important;background:none!important;box-shadow:none!important;border:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;color:#fff!important}
+.mini-player .mp-pbtn svg{width:26px!important;height:26px!important}
+.mini-player .mp-pbtn svg,.mini-player .mp-pbtn svg *{fill:#fff!important;stroke:none!important}
+.mini-player .mp-cbtn{width:40px!important;height:40px!important}
+/* pas de menu Android, de sélection ni de zoom au toucher long */
+html,body{-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;touch-action:pan-x pan-y;-webkit-user-select:none;user-select:none}
+input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text}
+img,svg{-webkit-user-drag:none;user-drag:none}
+/* flou derrière le curseur quand on le fait glisser */
+html:not(#_) input[type=range]:active::-webkit-slider-thumb,html:not(#_) .lg-thumb.lg-on{-webkit-backdrop-filter:blur(4px) saturate(2) brightness(1.1);backdrop-filter:blur(4px) saturate(2) brightness(1.1)}
+.lg-native:not(#_) input[type=range]:active::-webkit-slider-thumb{backdrop-filter:url(#lg-thumb-L) blur(3px) saturate(1.8)}
+.lg-native:not(#_) .lg-thumb.lg-on.sz-L{backdrop-filter:url(#lg-thumb-L) blur(3px) saturate(1.8)}
+.lg-native:not(#_) .lg-thumb.lg-on.sz-M{backdrop-filter:url(#lg-thumb-M) blur(3px) saturate(1.8)}
+.lg-native:not(#_) .lg-thumb.lg-on.sz-S{backdrop-filter:url(#lg-thumb-S) blur(3px) saturate(1.8)}

@@ -114,7 +114,7 @@
                 if (!CLD_OK.test(u)) throw new Error('url'); return u;
               });
           }
-          var PTITLE = { home: 'Paramètres', acc: 'Mon compte', bg: 'Fond d’écran', col: 'Couleurs', ui: 'Style', play: 'Accueil & lecture' };
+          var PTITLE = { home: 'Paramètres', acc: 'Mon compte', bg: 'Fond d’écran', col: 'Couleurs', ui: 'Style', logo: 'Logo de l’application', play: 'Accueil & lecture' };
           var defProf = function () { return { name: '', bio: '', av: '🎧', avImg: '', c: 0, c1: '#8b7bff', c2: '#ff4fa3', w: 0, wc1: '#1b1038', wc2: '#050507', wa: 160, img: '', dim: 55, gb: 34, ga: 100, font: 'Inter', rad: 100, anim: true, rand: true, compact: false }; };
           var prof = defProf(), saveT = null, panel = 'home', lastRand = true;
           function pmsg(s, ok) { var e = $('ppSt'); if (e) { e.textContent = s || ''; e.className = 'pf-st' + (ok ? ' ok' : ''); } }
@@ -253,7 +253,7 @@
               + '<div class="pf-panel" data-p="home">'
               +   '<button type="button" class="st-acc" id="stAcc"><div class="pf-av sm" id="stAv"></div><span><b id="stName"></b><small id="stSub"></small></span><em>›</em></button>'
               +   '<div class="pf-h">Liquid glass</div><div class="st-card"><div class="pf-prev"><div class="pf-prev-bg"></div><div class="pf-prev-glass"><b>Barre du bas &amp; fenêtres</b><small>Aperçu en direct</small></div></div>' + rg('Intensité du flou', 'pGb', 0, 60) + rg('Épaisseur du verre', 'pGa', 0, 250) + '<button type="button" class="pf-btn ghost" id="pGlassReset">↺ Verre par défaut</button></div>'
-              +   '<div class="pf-h">Apparence</div>' + row('goBg', '🖼️', 'Fond d’écran', 'Image par défaut, dégradé ou ta photo') + row('goCol', '🎨', 'Couleurs', 'Thèmes et couleurs personnalisées') + row('goUi', '🔤', 'Style', 'Police, arrondis, animations')
+              +   '<div class="pf-h">Apparence</div>' + row('goBg', '🖼️', 'Fond d’écran', 'Image par défaut, dégradé ou ta photo') + row('goCol', '🎨', 'Couleurs', 'Thèmes et couleurs personnalisées') + row('goUi', '🔤', 'Style', 'Police, arrondis, animations') + row('goLogo', '🪪', 'Logo de l’application', 'Officiel, noir, blanc ou automatique')
               +   '<div class="pf-h">Accueil &amp; lecture</div>' + row('goPlay', '🏠', 'Accueil &amp; lecture', 'Ordre aléatoire, affichage compact')
               +   '<div class="pf-h">Outils</div><div id="stTools"></div>'
               +   '<div class="pf-h">Aide &amp; légal</div>' + row('goMsg', '💬', 'Contacter l’administrateur', 'Une question ou un problème ?') + row('goTerms', '📄', 'Conditions &amp; confidentialité', 'Cookies, données, mentions légales')
@@ -266,7 +266,7 @@
               + '<div class="pf-panel" data-p="bg" hidden><div class="pf-h">Fonds</div><div class="pf-tiles wide" id="pWalls"></div><div class="pf-h">Dégradé personnalisé</div><div class="pf-pair"><label class="pf-pick"><input type="color" id="pW1"><span>Couleur A</span></label><label class="pf-pick"><input type="color" id="pW2"><span>Couleur B</span></label></div>' + rg('Angle', 'pWa', 0, 360).replace('<b id="pWaV"></b>', '') + '<div class="pf-h">Ma photo</div><label class="pf-btn ghost">📷 Choisir une photo de fond<input type="file" id="pWallFile" accept="image/*" hidden></label>' + rg('Assombrir la photo', 'pDim', 0, 90) + '</div>'
               + '<div class="pf-panel" data-p="col" hidden><div class="pf-h">Thèmes</div><div class="pf-tiles round" id="pColors"></div><div class="pf-h">Couleurs personnalisées</div><div class="pf-pair"><label class="pf-pick"><input type="color" id="pC1"><span>Principale</span></label><label class="pf-pick"><input type="color" id="pC2"><span>Secondaire</span></label></div></div>'
               + '<div class="pf-panel" data-p="ui" hidden><div class="pf-h">Police</div><div class="pf-chips" id="pFonts"></div>' + rg('Arrondis', 'pRad', 30, 170) + sw('pAnim', 'Animations et transitions') + '<button type="button" class="pf-btn ghost" id="pReset">↺ Réinitialiser l’apparence</button></div>'
-              + '<div class="pf-panel" data-p="play" hidden>' + sw('pRand', 'Accueil en ordre aléatoire', 'Les titres de l’accueil sont mélangés') + sw('pCompact', 'Affichage compact', 'Listes plus serrées') + '</div></div>';
+              + '<div class="pf-panel" data-p="logo" hidden><div class="pf-h">Logo de l’application</div><div class="pf-tiles" id="pLogos"></div><div class="st-note"><p>Automatique : logo blanc quand ton téléphone est en mode sombre, noir en mode clair. Le logo du haut et l’onglet du navigateur suivent ton choix ; l’icône déjà installée sur l’écran d’accueil ne change pas.</p></div></div>' + '<div class="pf-panel" data-p="play" hidden>' + sw('pRand', 'Accueil en ordre aléatoire', 'Les titres de l’accueil sont mélangés') + sw('pCompact', 'Affichage compact', 'Listes plus serrées') + '</div></div>';
             document.body.appendChild(pp);
             var bind = function (id, key, num, label) { $(id).addEventListener('input', function () { prof[key] = num ? +this.value : this.value; if (id === 'pC1' || id === 'pC2') prof.c = -1; if (id === 'pW1' || id === 'pW2' || id === 'pWa') { prof.w = -1; prof.img = ''; } if (label) $(label).textContent = this.value + (label === 'pGbV' ? ' px' : ' %'); changed(); if (/^p(C|W)[12a]?$/.test(id)) drawProf(); }); };
             bind('pName', 'name'); bind('pBio', 'bio'); bind('pC1', 'c1'); bind('pC2', 'c2'); bind('pW1', 'wc1'); bind('pW2', 'wc2'); bind('pWa', 'wa', 1);
@@ -278,7 +278,7 @@
             $('pWallFile').addEventListener('change', function (e) { var f = e.target.files[0]; if (f) photo(f, 1400, false, function (d) { prof.img = d; drawProf(); changed(); }); e.target.value = ''; });
             $('pGlassReset').addEventListener('click', function () { prof.gb = 34; prof.ga = 100; drawProf(); changed(); });
             $('pReset').addEventListener('click', function () { var k = ['name', 'bio', 'av', 'avImg', 'gb', 'ga', 'rand', 'compact'], keep = {}; k.forEach(function (x) { keep[x] = prof[x]; }); prof = Object.assign(defProf(), keep); drawProf(); changed(); });
-            $('goBg').addEventListener('click', function () { go('bg'); }); $('goCol').addEventListener('click', function () { go('col'); }); $('goUi').addEventListener('click', function () { go('ui'); }); $('goPlay').addEventListener('click', function () { go('play'); });
+            $('goBg').addEventListener('click', function () { go('bg'); }); $('goCol').addEventListener('click', function () { go('col'); }); $('goUi').addEventListener('click', function () { go('ui'); }); $('goLogo').addEventListener('click', function () { go('logo'); }); $('goPlay').addEventListener('click', function () { go('play'); });
             $('stAcc').addEventListener('click', function () { if (auth && auth.currentUser) go('acc'); else { closeSettingsPage(); show(true); } });
             $('aLogin').addEventListener('click', function () { closeSettingsPage(); show(true); });
             $('goMsg').addEventListener('click', function () { show(true); });
