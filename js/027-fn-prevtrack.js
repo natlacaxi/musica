@@ -8,47 +8,31 @@
             }
 
             function bindSeekBar(el) {
-                if (!el) return;
-                let dragging = false;
-
-                const ratioFromEvent = (clientX) => {
-                    const r = el.getBoundingClientRect();
-                    const ratio = (clientX - r.left) / r.width;
-                    return Math.max(0, Math.min(1, ratio));
-                };
-
-                const applyRatio = (ratio) => {
-                    if (aud.duration) {
-                        aud.currentTime = ratio * aud.duration;
-                    }
-                };
-
-                const onMove = (e) => {
-                    if (!dragging) return;
-                    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-                    applyRatio(ratioFromEvent(clientX));
-                };
-
-                const onEnd = () => {
-                    if (!dragging) return;
-                    dragging = false;
-                    document.removeEventListener('mousemove', onMove);
-                    document.removeEventListener('mouseup', onEnd);
-                    document.removeEventListener('touchmove', onMove);
-                    document.removeEventListener('touchend', onEnd);
-                };
-
-                const onStart = (e) => {
-                    dragging = true;
-                    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-                    applyRatio(ratioFromEvent(clientX));
-                    document.addEventListener('mousemove', onMove);
-                    document.addEventListener('mouseup', onEnd);
-                    document.addEventListener('touchmove', onMove, { passive: true });
-                    document.addEventListener('touchend', onEnd);
-                };
-
-                el.addEventListener('mousedown', onStart);
-                el.addEventListener('touchstart', onStart, { passive: true });
-            }
-
+    if (!el) return;
+    const fills = { progTrack: 'progFill', mpProg: 'mpProgFill', npProgTrack: 'npProgFill' };
+    const times = { progTrack: 'tCur', mpProg: 'mpCurTime', npProgTrack: 'npCur' };
+    const fill = document.getElementById(fills[el.id]), tx = document.getElementById(times[el.id]);
+    let pid = null, ratio = 0, last = 0;
+    el.style.touchAction = 'none';
+    const calc = x => { const r = el.getBoundingClientRect(); return Math.max(0, Math.min(1, (x - r.left) / (r.width || 1))); };
+    const paint = r => {
+        if (fill) { fill.style.transition = 'none'; fill.style.width = (r * 100) + '%'; }
+        if (tx && aud.duration && typeof fmt === 'function') tx.textContent = fmt(r * aud.duration);
+    };
+    const commit = r => { if (aud.duration) aud.currentTime = r * aud.duration; };
+    el.addEventListener('pointerdown', e => {
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        pid = e.pointerId; try { el.setPointerCapture(pid); } catch (_) {}
+        window.talcoSeeking = true; ratio = calc(e.clientX); paint(ratio); commit(ratio);
+    });
+    el.addEventListener('pointermove', e => {
+        if (e.pointerId !== pid) return;
+        ratio = calc(e.clientX); paint(ratio);
+        const n = performance.now(); if (n - last > 140) { last = n; commit(ratio); }
+    });
+    const end = e => {
+        if (e.pointerId !== pid) return; pid = null; commit(ratio);
+        window.talcoSeeking = false; if (fill) fill.style.transition = '';
+    };
+    el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+}

@@ -22,15 +22,32 @@
 /* Android + Apple : pas de zoom auto des champs sur iPhone, zones sûres à gauche/droite, pas de rebond */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;overscroll-behavior:none}
 @supports (-webkit-touch-callout:none){input,textarea,select{font-size:16px!important}}
-#tabbar{left:max(12px,env(safe-area-inset-left))!important;right:max(12px,env(safe-area-inset-right))!important}
-.mini-player{left:max(12px,env(safe-area-inset-left))!important;right:max(12px,env(safe-area-inset-right))!important}
+@media (max-width:759px),(max-aspect-ratio:4/3){#tabbar,.mini-player{left:max(12px,env(safe-area-inset-left))!important;right:max(12px,env(safe-area-inset-right))!important}}
+/* ordinateur : bibliothèque à gauche (réglable dans Paramètres) */
+@media (min-width:760px) and (min-aspect-ratio:4/3){
+html[data-sb="left"] .app{grid-template-columns:380px minmax(0,1fr)!important}
+html[data-sb="left"] .sidebar{grid-column:1!important;border-left:0!important;border-right:1px solid var(--glass-b)!important}
+html[data-sb="left"] .main{grid-column:2!important}
+html[data-sb="left"] #tabbar,html[data-sb="left"] .mini-player{left:calc(380px + 16px)!important;right:16px!important}
+}
+/* barre du haut : tient toujours dans la largeur, logo et compte jamais coupés */
+.topbar{box-sizing:border-box!important;width:100%;max-width:100vw;min-width:0;overflow-x:clip}
+.logo-wrap{min-width:0;flex:1 1 auto;overflow:hidden}
+.logo-text{min-width:0;overflow:hidden}
+.logo-text .brand{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar-right{flex:none!important;min-width:0;max-width:55%}
+#acct{flex:none;max-width:100%}
+#acct button{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* zone de toucher généreuse sur les barres de lecture */
+.prog-track,.np-prog-track{position:relative}
+.prog-track::before,.np-prog-track::before{content:"";position:absolute;left:-10px;right:-10px;top:-16px;bottom:-16px}
 /* barres de lecture : la poignée reste dans la barre (marges = demi-poignée) */
 .mini-player .mp-prog-wrap{left:12px!important;right:12px!important}
 .mini-player .mp-prog{margin-inline:11px}
 .prog-row #progTrack{margin-inline:14px}
 .np-prog-track{margin-inline:14px}
 /* choix du logo */
-#pLogos .pf-tile{background:var(--tb) center/cover}
+#pLogos .pf-tile,#pLays .pf-tile{background:var(--tb) center/cover}
 /* logo du haut : tuile arrondie fixe, comme le favicon */
 .logo-spin,.logo-spin img{border-radius:22.5%!important;overflow:hidden}
 /* lecteur façon Apple Music : lecture/pause = simple pictogramme, sans disque */

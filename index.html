@@ -52,6 +52,7 @@
 <style>html{background:#050507}</style>
 <link rel="preload" as="image" href="https://raw.githubusercontent.com/natlacaxi/itnb-screen/main/file_000000007bec820abe68fbdfca0b00ee.png" media="(orientation: landscape)" fetchpriority="high">
 <link rel="preload" as="image" href="https://raw.githubusercontent.com/natlacaxi/itnb-screen/main/file_00000000a65881f999e07af4977a3071.png" media="(orientation: portrait)" fetchpriority="high">
+<script>try{document.documentElement.dataset.sb=localStorage.getItem("talcoSb_v1")||"left"}catch(e){document.documentElement.dataset.sb="left"}</script>
 <link rel="preconnect" href="https://github.com">
 <link rel="preconnect" href="https://release-assets.githubusercontent.com">
 <link rel="stylesheet" href="css/001-background.css">
@@ -883,55 +884,56 @@
 <script src="js/025-fn-playtrack.js"></script>
 <script src="js/026-fn-toggleplay.js"></script>
 <script src="js/027-fn-prevtrack.js"></script>
-<script src="js/028-fn-updatenpshrink.js"></script>
-<script src="js/029-fn-opennowplaying.js"></script>
-<script src="js/030-fn-artistkey.js"></script>
-<script src="js/031-fn-appendartistsection.js"></script>
-<script src="js/032-fn-refreshcentralpanel.js"></script>
-<script src="js/033-fn-openplaylist.js"></script>
-<script src="js/034-fn-editplaylist.js"></script>
-<script src="js/035-fn-openalltracks.js"></script>
-<script src="js/036-fn-togglegearmenu.js"></script>
-<script src="js/037-fn-srparse.js"></script>
-<script src="js/038-fn-srmark.js"></script>
-<script src="js/039-fn-srdidyoumean.js"></script>
-<script src="js/040-fn-srplay.js"></script>
-<script src="js/041-fn-srreset.js"></script>
-<script src="js/042-fn-srrun.js"></script>
-<script src="js/043-fn-openimport.js"></script>
-<script src="js/044-fn-opensettings.js"></script>
-<script src="js/045-fn-opencontact.js"></script>
-<script src="js/046-fn-sorttracks.js"></script>
-<script src="js/047-fn-showtoast.js"></script>
-<script src="js/048-fn-togglediscomode.js"></script>
-<script src="js/049-fn-spawnconfetti.js"></script>
-<script src="js/050-fn-cosmicmediaartwork.js"></script>
-<script src="js/051-fn-cosmicmediasessionupdate.js"></script>
-<script src="js/052-fn-metastep.js"></script>
-<script src="js/053-fn-wikiphoto.js"></script>
-<script src="js/054-fn-openaddtoplaylist.js"></script>
-<script src="js/055-fn-startplaylistcreation.js"></script>
-<script src="js/056-fn-openplaylist.js"></script>
-<script src="js/057-const-wavecanvas-document-getelementby.js"></script>
-<script src="js/058-drawwaves.js"></script>
-<script src="js/059-const-tracks-concat-apply-window-track.js"></script>
-<script src="js/060-const-homerank-function-const-a-tracks.js"></script>
-<script src="js/061-let-cosmicdb-null-cosmicuid-null-cosmi.js"></script>
-<script src="js/062-let-totaldurationcomputed-false.js"></script>
-<script src="js/063-const-cosmicmqels.js"></script>
-<script src="js/064-let-lyricsbigwanted-false.js"></script>
-<script src="js/065-aud-addeventlistener-ended.js"></script>
-<script src="js/066-document-getelementbyid-playbtn-addeve.js"></script>
-<script src="js/067-document-addeventlistener-keydown-e.js"></script>
-<script src="js/068-const-artist-emoji-jul-gims-davidguett.js"></script>
-<script src="js/069-let-srwords-null.js"></script>
-<script src="js/070-let-toasttimer-null.js"></script>
-<script src="js/071-const-cosmicmediaartcache.js"></script>
-<script src="js/072-const-metabusy-new-set.js"></script>
-<script src="js/073-function-tabbar.js"></script>
-<script src="js/074-const-lg-function.js"></script>
-<script src="js/075-window-talcolg-lg.js"></script>
-<script src="js/076-correctifs-pochettes.js"></script>
+<script src="js/028-fn-bindseekbarold.js"></script>
+<script src="js/029-fn-updatenpshrink.js"></script>
+<script src="js/030-fn-opennowplaying.js"></script>
+<script src="js/031-fn-artistkey.js"></script>
+<script src="js/032-fn-appendartistsection.js"></script>
+<script src="js/033-fn-refreshcentralpanel.js"></script>
+<script src="js/034-fn-openplaylist.js"></script>
+<script src="js/035-fn-editplaylist.js"></script>
+<script src="js/036-fn-openalltracks.js"></script>
+<script src="js/037-fn-togglegearmenu.js"></script>
+<script src="js/038-fn-srparse.js"></script>
+<script src="js/039-fn-srmark.js"></script>
+<script src="js/040-fn-srdidyoumean.js"></script>
+<script src="js/041-fn-srplay.js"></script>
+<script src="js/042-fn-srreset.js"></script>
+<script src="js/043-fn-srrun.js"></script>
+<script src="js/044-fn-openimport.js"></script>
+<script src="js/045-fn-opensettings.js"></script>
+<script src="js/046-fn-opencontact.js"></script>
+<script src="js/047-fn-sorttracks.js"></script>
+<script src="js/048-fn-showtoast.js"></script>
+<script src="js/049-fn-togglediscomode.js"></script>
+<script src="js/050-fn-spawnconfetti.js"></script>
+<script src="js/051-fn-cosmicmediaartwork.js"></script>
+<script src="js/052-fn-cosmicmediasessionupdate.js"></script>
+<script src="js/053-fn-metastep.js"></script>
+<script src="js/054-fn-wikiphoto.js"></script>
+<script src="js/055-fn-openaddtoplaylist.js"></script>
+<script src="js/056-fn-startplaylistcreation.js"></script>
+<script src="js/057-fn-openplaylist.js"></script>
+<script src="js/058-const-wavecanvas-document-getelementby.js"></script>
+<script src="js/059-drawwaves.js"></script>
+<script src="js/060-const-tracks-concat-apply-window-track.js"></script>
+<script src="js/061-const-homerank-function-const-a-tracks.js"></script>
+<script src="js/062-let-cosmicdb-null-cosmicuid-null-cosmi.js"></script>
+<script src="js/063-let-totaldurationcomputed-false.js"></script>
+<script src="js/064-const-cosmicmqels.js"></script>
+<script src="js/065-let-lyricsbigwanted-false.js"></script>
+<script src="js/066-aud-addeventlistener-ended.js"></script>
+<script src="js/067-document-getelementbyid-playbtn-addeve.js"></script>
+<script src="js/068-document-addeventlistener-keydown-e.js"></script>
+<script src="js/069-const-artist-emoji-jul-gims-davidguett.js"></script>
+<script src="js/070-let-srwords-null.js"></script>
+<script src="js/071-let-toasttimer-null.js"></script>
+<script src="js/072-const-cosmicmediaartcache.js"></script>
+<script src="js/073-const-metabusy-new-set.js"></script>
+<script src="js/074-function-tabbar.js"></script>
+<script src="js/075-const-lg-function.js"></script>
+<script src="js/076-window-talcolg-lg.js"></script>
+<script src="js/077-correctifs-pochettes.js"></script>
     
 <!-- LEGAL-BAR -->
 <div id="itn-legal-bar" style="position:fixed;right:8px;bottom:calc(6px + env(safe-area-inset-bottom,0px));z-index:2147483000;font:11px/1.3 system-ui,-apple-system,'Segoe UI',sans-serif;background:rgba(10,10,18,.82);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:4px 11px;white-space:nowrap;max-width:calc(100vw - 16px);overflow:hidden"><a href="#" onclick="window.talcoShowTerms&amp;&amp;window.talcoShowTerms('priv');return false" style="color:#d6d4ee;text-decoration:none">Confidentialité</a> · <a href="#" onclick="window.talcoShowTerms&amp;&amp;window.talcoShowTerms('cgu');return false" style="color:#d6d4ee;text-decoration:none">Conditions</a> · <a href="#" onclick="window.talcoShowTerms&amp;&amp;window.talcoShowTerms('legal');return false" style="color:#d6d4ee;text-decoration:none">Mentions légales</a> · <a href="#" onclick="window.talcoShowTerms&amp;&amp;window.talcoShowTerms('cook');return false" style="color:#d6d4ee;text-decoration:none">Cookies</a></div>
