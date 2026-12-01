@@ -33,8 +33,8 @@
                     });
                     return;
                 }
-                if (!cosmicAuthReady) { cta('Connecte-toi pour créer et retrouver tes playlists.', 'Se connecter', () => window.talcoAccount && window.talcoAccount.open()); return; }
-                const list = allPlaylists().filter(p => plTab === 'shared' ? p.shared : !p.shared);
+                PLAYLISTS.forEach(pl => card(plCoverHTML(pl), pl.name, pl.tracks.length + ' titres · fixe', () => openPlaylist(pl))); if (!cosmicAuthReady) { cta('Connecte-toi pour créer et retrouver tes playlists.', 'Se connecter', () => window.talcoAccount && window.talcoAccount.open()); return; }
+                const list = allPlaylists().filter(p => !p.hard && (plTab === 'shared' ? p.shared : !p.shared));
                 if (!list.length) cta(plTab === 'shared' ? 'Aucune playlist partagée pour le moment.' : 'Tu n’as pas encore de playlist. Crée la première !', 'Nouvelle playlist', () => newPlaylistModal());
                 list.forEach(pl => card(plCoverHTML(pl), pl.name, pl.tracks.length + ' titres' + (pl.shared ? ' · partagée' : ''), () => openPlaylist(pl)));
             }

@@ -23,5 +23,5 @@
 
             // Plus aucune playlist prédéfinie : seules les playlists créées
             // par l'utilisateur (Firestore) sont affichées.
-            const PLAYLISTS = [];
+            const PLAYLISTS = (window.HARD_PLAYLISTS || []).map(h => ({ id: 'hard-' + h.id, name: h.name, emoji: h.emoji, shared: true, hard: true, tracks: h.urls.map(u => TRACKS.findIndex(t => t.url === u)).filter(i => i >= 0) }));
 
